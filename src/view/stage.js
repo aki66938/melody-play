@@ -95,19 +95,56 @@ export function setupStage(canvas) {
     }
     ctx.lineWidth=thickness;ctx.strokeStyle=col;ctx.stroke();
   }
-  // Two arrows are two hands, left one on the left.
-  const TWIN=.88;
-  function twin(n,x,y,moving,part){
-    const s=r*TWIN,gap=.865*s;
-    if(!moving)line(x-gap,y,x+gap,y,.5*s,'#edf3ff');
+  // The arrow says which key. The frame around it says how to play it.
+  // Every frame is a closed outline from 12 o'clock, so one timer can run around any of them.
+  const FRAMES=(()=>{
+    const ring=(n,sx,sy=sx)=>Array.from({length:n+1},(_,i)=>[sx*Math.sin(tau*i/n),-sy*Math.cos(tau*i/n)]);
+    const pill=[[0,-.92],[.72,-.92]];
+    for(let i=1;i<=14;i++)pill.push([.72+.92*Math.sin(Math.PI*i/14),-.92*Math.cos(Math.PI*i/14)]);
+    for(let i=0;i<=14;i++)pill.push([-.72-.92*Math.sin(Math.PI*i/14),.92*Math.cos(Math.PI*i/14)]);
+    pill.push([0,-.92]);
+    const measure=points=>{
+      let sum=0;const at=points.map((p,i)=>i?sum+=Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]):0);
+      return {points,at:at.map(v=>v/sum)};
+    };
+    return {round:measure(ring(40,1)),pill:measure(pill),diamond:measure(ring(4,1.02)),hexagon:measure(ring(6,1.12))};
+  })();
+  // Traces a frame up to a portion of its length and returns where it stopped.
+  function trace(frame,x,y,size,to=1){
+    const {points,at}=frame;let end=points[0];
+    ctx.beginPath();ctx.moveTo(x+end[0]*size,y+end[1]*size);
+    for(let i=1;i<points.length&&at[i-1]<to;i++){
+      const a=points[i-1],b=points[i],u=Math.min(1,(to-at[i-1])/(at[i]-at[i-1]));
+      end=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+      ctx.lineTo(x+end[0]*size,y+end[1]*size);
+    }
+    if(to>=1)ctx.closePath();
+    return [x+end[0]*size,y+end[1]*size];
+  }
+  function stroke(col,width){ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();}
+  function dial(frame,x,y,size,progress,col,first){
+    const outer=size*1.13,topY=y+frame.points[0][1]*size;
+    line(x,topY-size*.24,x,topY+size*.02,2.6,'#f9ffff');
+    if(progress<=.001)return;
+    const [u,v]=trace(frame,x,y,outer,progress);
+    stroke(col,first?3.4:1.8);circle(u,v,first?3.4:2.2,'#fff');
+  }
+  // Two diamonds are two hands, left one on the left, tied by a beam of light.
+  const SPLIT=1.06;
+  function beam(n,x,y,strong){
+    const a=x-SPLIT*r,b=x+SPLIT*r;
+    line(a,y,b,y,r*.42,pal[n.k]+(strong?'55':'30'));line(a,y,b,y,r*.13,strong?'#fff':'#d9e4ffb0');
+  }
+  function twin(n,x,y,moving,part,progress=0,first=false){
+    beam(n,x,y,moving||first);
     for(let i=0;i<2;i++){
-      const k=i?n.other??n.k:n.k,u=x+(i?gap:-gap),col=pal[k];
+      const k=i?n.other??n.k:n.k,u=x+(i?SPLIT:-SPLIT)*r,col=pal[k];
+      if(moving){glow(k,u,y,.60*r);continue;}
       const on=part&&part.key===(i?RIGHT[k]:LEFT[k]);
-      if(!moving){
-        circle(u,y,.79*s,'#10162f');
-        circle(u,y,.77*s,col,2);
-        icon(k,u,y,.56*s,on?'#fff':col,on?col:col+'2e');
-      }else glow(k,u,y,.66*s);
+      trace(FRAMES.diamond,u,y,r*.92);ctx.fillStyle='#0e152e';ctx.fill();
+      ctx.fillStyle=col+(on?'8c':'1f');ctx.fill();stroke(first?col:'#cbd6f3',first?2.3:1.3);
+      icon(k,u,y,.45*r,on?'#fff':col,on?col:col+'2e');
+      dial(FRAMES.diamond,u,y,r*.92,on?1:progress,col,first);
     }
   }
   function starShape(x,y,size,fill,stroke){
@@ -198,60 +235,34 @@ export function setupStage(canvas) {
     const pair=n.type==='pair',hold=n.type==='hold';
     const remaining=holding?wait+n.end-n.t:wait;
     const progress=1-clamp(remaining/(holding?n.end-n.t:travel),0,1);
-    const a=-Math.PI/2+tau*progress;
-    const c=first?col:'#cbd6f3';
+    const c=first?col:'#cbd6f3',alpha=ctx.globalAlpha;
     ctx.save();
-    if(pair){
-      // One shared timer runs around both arrows.
-      const rx=r*1.84*TWIN,ry=r*1.11*TWIN;
-      const rim=(to,colour,size)=>{
-        ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,-Math.PI/2,to);
-        ctx.strokeStyle=colour;ctx.lineWidth=size;ctx.stroke();
-      };
-      rim(1.5*Math.PI,'#b9c9eeaa',first?2.3:1.3);
-      ctx.fillStyle='#0e152eee';ctx.fill();
-      if(progress>.001){
-        const strip=ctx.createLinearGradient(x-rx,y,x+rx,y);
-        strip.addColorStop(0,col);strip.addColorStop(.5,'#fff5c5');strip.addColorStop(1,pal[n.other??n.k]);
-        rim(a,strip,first?3.1:1.8);
-        circle(x+rx*Math.cos(a),y+ry*Math.sin(a),first?3.5:2.3,'#fff');
-      }
-      line(x,y-ry-3,x,y-ry+3,2.5,'#fff');
-      twin(n,x,y,false,part);
-    }else{
-      if(first){
-        circle(x,y,r*1.29,col+'20');
-        ctx.shadowColor=col;ctx.shadowBlur=holding||part?18:7;
-      }
-      const face=ctx.createRadialGradient(x,y-r*.34,r*.09,x,y,r);
+    if(pair)twin(n,x,y,false,part,progress,first);
+    else{
+      const frame=hold?FRAMES.pill:n.carryUntil?FRAMES.hexagon:FRAMES.round;
+      // Runs use smaller beads that grow brighter toward the last one.
+      const heat=n.roll?(n.step+1)/n.roll:0,size=n.roll?r*.84:r,edge=n.carryUntil?'#ffdb76':c;
+      if(first){trace(frame,x,y,size*1.26);ctx.fillStyle=(n.carryUntil?'#ffdb76':col)+'20';ctx.fill();}
+      const face=ctx.createRadialGradient(x,y-size*.34,size*.09,x,y,size*(hold?1.6:1.1));
       face.addColorStop(0,first?'#2b3658':'#202945');face.addColorStop(1,'#090f27');
-      circle(x,y,r,face);
-      circle(x,y,r,c,first?2.3:1.3);
-      ctx.shadowBlur=0;
-      circle(x,y,r*.88,col+'38',1.3,3.62,5.82);
-      if(first&&r>17){
-        for(let j=0;j<4;j++){
-          const u=.25*Math.PI+j*.5*Math.PI;
-          circle(x,y,r*1.235,col+'ba',2.3,u-.105,u+.105);
+      trace(frame,x,y,size);ctx.fillStyle=face;ctx.fill();
+      if(heat){ctx.globalAlpha*=.16+.5*heat;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=alpha;}
+      if(hold){
+        // Two grips beside the arrow fill from left to right while the key is down.
+        for(const side of [-1,1]){
+          const from=x+side*size*1.12-size*.24,full=size*.48,fill=holding?clamp(progress*2-(side>0?1:0),0,1):0;
+          for(const dy of [-.2,.2])line(from,y+dy*size,from+full,y+dy*size,size*.17,col+'45');
+          if(fill)for(const dy of [-.2,.2])line(from,y+dy*size,from+full*fill,y+dy*size,size*.17,'#fff');
         }
       }
-      if(holding||part){
-        circle(x,y,r*.90,col+'4b');
-        circle(x,y,1.19*r,col,2);
-      }
-      icon(n.k,x,y,r*.66,holding?'#fff':col,holding?col:col+'2e');
-      if(n.carryUntil)circle(x,y,r*1.23,'#ffdb76',2.5);
-      // The rim fills clockwise and closes at 12 o'clock on the beat.
-      if(first||progress>.01){
-        if(progress>.001)circle(x,y,1.105*r,col,first?3.4:1.8,-Math.PI/2,a);
-        line(x,y-r*1.22,x,y-r*.96,2.6,'#f9ffff');
-        if(progress>.002||holding)circle(x+Math.cos(a)*r*1.10,y+Math.sin(a)*r*1.10,first?3.4:2.2,'#fff');
-      }
+      trace(frame,x,y,size);stroke(edge,first||n.carryUntil?2.3:1.3);
+      icon(n.k,x,y,size*(hold?.60:.66),holding||heat?'#fff':col,heat===1?'#fff':holding||heat?col:col+'2e');
+      if(first||progress>.01)dial(frame,x,y,size,progress,n.carryUntil?'#ffdb76':col,first);
     }
     if(hold||n.carryUntil||pair){
       const tag=n.carryUntil?'留键':pair?'双押':holding?(remaining>.072?'按住':'松开'):n.pickup?'接长按':'长按';
       const size=clamp(r*.46,10,14),bw=Math.max(32,tag.length*size+10);
-      const ty=clamp(y+(n.dir===1?-1:1)*(r*1.31+size*.74),top+size*.36,top+H-size*.52);
+      const ty=clamp(y+(n.dir===1?-1:1)*(r*(n.carryUntil?1.52:1.31)+size*.74),top+size*.36,top+H-size*.52);
       ctx.fillStyle=n.carryUntil?'#ffda7c':'#0d132e';ctx.beginPath();ctx.roundRect(x-bw/2,ty-size*.80,bw,size*1.60,4);ctx.fill();
       word(tag,x,ty,size,n.carryUntil?'#272036':pair?'#fff':col,740);
     }
@@ -295,7 +306,8 @@ export function setupStage(canvas) {
     if(n.star)starMark(n,u,v,true,null);
     else if(pair)twin(n,u,v,true);
     else if(!held){
-      const sc=r*(.73+.075*clamp(wait/travel,0,1));
+      if(n.carryUntil){trace(FRAMES.hexagon,u,v,r*.94);stroke('#ffdb76',2);}
+      const sc=(n.roll?.86:1)*r*(.73+.075*clamp(wait/travel,0,1));
       glow(n.k,u,v,sc);
     }
     ctx.restore();
@@ -357,7 +369,7 @@ export function setupStage(canvas) {
   let cold=true;
   function warmUp(){
     const base={t:0,end:.6,x:.5,y:.5,k:0,dir:1,arc:0,type:'tap'};
-    for(const extra of [{},{type:'pair'},{type:'pair',other:1},{type:'hold'},{carryUntil:1},{star:'single'},{star:'double'}]){
+    for(const extra of [{},{type:'pair'},{type:'pair',other:1},{type:'hold'},{carryUntil:1},{roll:3,step:2},{star:'single'},{star:'double'}]){
       const n={...base,...extra},o={n,x:w/2,y:h/2,wait:.4,travel:1.2,i:0};
       for(const wait of [1.19,.9,.4,.02]){
         o.wait=wait;ctx.globalAlpha=.8;target(o,false,false,null);flying(o,false,false,{x:0,y:0});
@@ -390,7 +402,7 @@ export function setupStage(canvas) {
       const opening=i<3&&n.t-notes[0].t<=lead+.65;
       if(wait>lead+.30&&!opening&&!chain)break;
       const [x,y]=center(n);
-      if(show.some(o=>Math.hypot(x-o.x,y-o.y)<(n.type==='pair'||o.n.type==='pair'?2.72:2.28)*r))break;
+      if(show.some(o=>Math.hypot(x-o.x,y-o.y)<(n.type!=='tap'||o.n.type!=='tap'?2.95:2.36)*r))break;
       const travel=n.chainPos?n.t-notes[i-1].t:n.roll||i<cap?lead:clamp(n.t-notes[i-cap].end-.13,.39,lead);
       show.push({n,x,y,wait,travel,i,from:notes[i-1]});
     }
@@ -409,7 +421,7 @@ export function setupStage(canvas) {
     }
     ctx.setLineDash([]);
     for(let j=show.length-1;j>0;j--){
-      ctx.globalAlpha=Math.max(.52,.94-.11*j);
+      ctx.globalAlpha=Math.max(show[j].n.roll?.86:.52,.94-.11*j);
       target(show[j],false,false,null);
     }
     ctx.globalAlpha=1;
@@ -420,17 +432,21 @@ export function setupStage(canvas) {
     }
     if(g.carry){
       const {n,key}=g.carry,[x,y]=center(n),portion=clamp((t-n.t)/(n.carryUntil-n.t),0,1);
-      circle(x,y,r*.84,'#19172f');circle(x,y,r*.80,'#f5ce794f',2.5);
-      circle(x,y,r*.80,'#ffda7d',3,-Math.PI/2,-Math.PI/2+tau*portion);
-      word(key,x,y,clamp(r*.84,12,21),'#ffdc8a',800);
+      trace(FRAMES.hexagon,x,y,r*.84);ctx.fillStyle='#19172f';ctx.fill();stroke('#f5ce794f',2.5);
+      // The gold outline runs out as the hold is paid.
+      const [u,v]=trace(FRAMES.hexagon,x,y,r*.84,1-portion);stroke('#ffda7d',3.2);circle(u,v,3,'#fff');
+      if(LEFT.includes(key))word(key,x,y,clamp(r*.84,12,21),'#ffdc8a',800);else icon(n.k,x,y,r*.42,'#ffdc8a','#ffdc8a');
     }
     for(const e of feedback)if(!e.head&&e.n!==g.carry?.n)burst(e,t);
     if(show.length){
-      target(show[0],true,!!g.held,g.part);
+      const now=()=>target(show[0],true,!!g.held,g.part);
+      if(!g.held)now();
       if(!pre){
         ctx.save();ctx.beginPath();ctx.rect(0,top-6,w,H+10);ctx.clip();
         flying(show[0],true,!!g.held,show[0]);ctx.restore();
       }
+      // While a key is down its ribbon slides in behind the frame, so the arrow stays readable.
+      if(g.held)now();
     }
   }
   resize();return {draw,resize};
