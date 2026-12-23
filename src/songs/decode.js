@@ -1,5 +1,5 @@
 // Audio file in, playable buffer plus notes out. Nothing leaves the device.
-import {fromMono,quarterRate,analysisSource} from '../analysis/index.js';
+import {fromWave,analysisSource} from '../analysis/index.js';
 import {finishCharts} from '../chart/patterns.js';
 import {patchOldEngine} from '../compat.js';
 import {createPrint} from './align.js';
@@ -36,12 +36,12 @@ function analyseWave(pcm){
   return new Promise((resolve,reject)=>{
     let w,url,sent=false;
     const clear=()=>{w?.terminate();if(url)URL.revokeObjectURL(url);};
-    const fallback=()=>{clear();try{resolve(fromMono(quarterRate(pcm),11025));}catch(e){reject(e);}};
+    const fallback=()=>{clear();try{resolve(fromWave(pcm));}catch(e){reject(e);}};
     try{
       const source=analysisSource();
       if(!source)throw 0;
       const js='('+patchOldEngine+')(globalThis);const kit=('+source+')();'+
-        'onmessage=e=>postMessage(kit.fromMono(kit.quarterRate(e.data),11025));postMessage("ready");';
+        'onmessage=e=>postMessage(kit.fromWave(e.data));postMessage("ready");';
       url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));w=new Worker(url);
       w.onmessage=e=>{
         if(e.data!=='ready'){clear();resolve(e.data);return;}

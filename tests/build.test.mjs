@@ -9,7 +9,7 @@ import {readSongs} from '../tools/songs.mjs';
 import {buildEdition} from '../tools/build.mjs';
 import {zip} from '../tools/zip.mjs';
 import {demo} from './fixtures/demo-synth.js';
-import {fromMono,quarterRate} from '../src/analysis/index.js';
+import {fromWave} from '../src/analysis/index.js';
 import {starChart} from '../src/chart/stars.js';
 import {chartActions} from '../src/chart/patterns.js';
 import {createJudge,keysFor} from '../src/play/input.js';
@@ -33,7 +33,7 @@ test('The worker source gives the same notes as the modules',()=>{
   const kit=vm.runInNewContext('('+code.slice(at,end)+')()',{Float32Array});
   const d=demo(),full=new Float32Array(d.pcm.length*2);for(let i=0;i<full.length;i++)full[i]=d.pcm[i>>1];
   const plain=v=>JSON.parse(JSON.stringify(v));
-  assert.deepEqual(plain(kit.fromMono(kit.quarterRate(full),11025)),plain(fromMono(quarterRate(full),11025)));
+  assert.deepEqual(plain(kit.fromWave(full)),plain(fromWave(full)));
 });
 test('A perfect run of the demo scores 1,000,000',()=>{
   const song=JSON.parse(fs.readFileSync(new URL('fixtures/turning-point.json',import.meta.url),'utf8'));
@@ -50,8 +50,8 @@ test('ZIP entries are listed with their real sizes',()=>{
 test('Only the author\'s own audio is tracked by git, and third-party songs stay out of the open edition',t=>{
   const root=path.resolve(import.meta.dirname,'..'),git=spawnSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'});
   if(git.status)return t.skip('不是 git 仓库');
-  assert.deepEqual(git.stdout.split('\0').filter(f=>/\.(mp3|wav|ogg|m4a|flac|opus|aac|zip)$/i.test(f)&&f!=='songs/good-model/audio.mp3'),[]);
+  assert.deepEqual(git.stdout.split('\0').filter(f=>/\.(mp3|wav|ogg|m4a|flac|opus|aac|zip)$/i.test(f)&&!['songs/good-model/audio.mp3','songs/theme-song/audio.mp3'].includes(f)),[]);
   assert(readSongs(root,'open').every(s=>s.artist==='aki66938'));
   assert(readSongs(root,'web').every(s=>s.license.name==='作者本人作品'));
-  assert.deepEqual(readSongs(root,'web').map(s=>s.id),['good-model']);
+  assert.deepEqual(readSongs(root,'web').map(s=>s.id).sort(),['good-model','theme-song']);
 });

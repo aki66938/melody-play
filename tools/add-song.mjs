@@ -5,8 +5,7 @@ import path from 'node:path';
 import {parseArgs} from 'node:util';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {quarterRate} from '../src/analysis/engine.js';
-import {fromMono} from '../src/analysis/arrange.js';
+import {fromWave} from '../src/analysis/arrange.js';
 import {finishCharts} from '../src/chart/patterns.js';
 import {createPrint} from '../src/songs/align.js';
 import {packChart,readChart,shiftChart} from '../src/songs/chart-file.js';
@@ -39,7 +38,7 @@ try{
   const wave=new Float32Array(raw.buffer,raw.byteOffset,raw.length>>2),mono=new Float32Array(wave.length>>1);
   for(let i=0;i<mono.length;i++)mono[i]=(wave[i*2]+wave[i*2+1])*.5;
   const meter=createPrint(44100);meter.add(mono,0,mono.length);
-  const duration=+(mono.length/44100).toFixed(3),analysis=shiftChart(finishCharts(fromMono(quarterRate(mono),11025)),(Number(v.shift)||0)/1000);
+  const duration=+(mono.length/44100).toFixed(3),analysis=shiftChart(finishCharts(fromWave(mono)),(Number(v.shift)||0)/1000);
   const chart=JSON.parse(JSON.stringify(packChart({title:v.title,duration,analysis,print:meter.finish()})));readChart(chart);
   const changes=[cut&&'剪辑'+(v.from?'，从 '+v.from+' 开始':'')+(v.to?'，到 '+v.to+' 结束':''),!copy&&'转为 MP3',v.changes].filter(Boolean).join('；');
   const info={title:v.title,artist:v.artist,...(v.tag?{tag:v.tag}:{}),duration,license:{name:v.license,url:v['license-url']||CC[v.license]||''},source:v.source,origin:v.origin,

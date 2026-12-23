@@ -13,3 +13,4 @@ Thumbs.db
 *.zip
 # 作者自己的歌，在线版要用
 !songs/good-model/audio.mp3
+!songs/theme-song/audio.mp3

@@ -1,11 +1,12 @@
 import {normalizeMix} from './audio-clean.js';
 import {resolvePulse} from './pulse.js';
 import {detectTempoMap} from './tempo-map.js';
-import {analyze} from './engine.js';
+import {analyze,quarterRate} from './engine.js';
 import {traceMelody} from './pitch.js';
+import {hearAttacks} from './attacks.js';
 
 /* Curve / melodic events -> four logical targets. Times are seconds. */
-export function extractMix(pcm,sr=11025){
+export function extractMix(pcm,sr=11025,attacks=null){
   const total=pcm.length/sr;
   const {samples,offset,rejected}=normalizeMix(pcm,sr);
   if(rejected)return {beat:{bpm:0,dur:total,phase:0,lock:0,events:[]},pitched:[],rejected:true};
@@ -14,8 +15,9 @@ export function extractMix(pcm,sr=11025){
   const beat=analyze(samples,sr,meter,tempoReader);
   const melody=traceMelody(samples,sr,beat);
   const f=melody.frames;
+  const heard=attacks?.length?voiced(attacks.map(a=>({...a,t:a.t-offset})).filter(a=>a.t>=0),melody):melody.events;
   // Retain musical features instead of the audio or a separate vocal track.
-  const pitched=melody.events.map(e=>{
+  const pitched=heard.map(e=>{
     let start=Math.floor(e.t/melody.dt),stop=Math.min(f.length,Math.round(e.end/melody.dt)),stable=0,sum=0;
     for(let i=start;i<stop;i++){const m=f[i];if(!m)continue;
       if(Math.abs(m.pitch-e.pitch)<1.2&&m.conf>.32)stable++;
@@ -36,6 +38,33 @@ export function extractMix(pcm,sr=11025){
     for(const e of pitched){e.t+=offset;e.end+=offset;}
   }
   return {beat,pitched};
+}
+// Notes start where an attack was heard. The pitch trace only says how high the
+// note is and how long it lasts; its own guesses count when nothing else is near.
+function voiced(attacks,{frames:f,events,dt}){
+  const out=[];let m=0;
+  for(let i=0;i<attacks.length;i++){
+    const a=attacks[i],next=attacks.slice(i+1).find(b=>b.force>=.45)?.t??Infinity;
+    if(a.force<.3)continue;
+    const from=Math.round(a.t/dt)+2,stop=Math.min(f.length,Math.round(Math.min(next,a.t+2.5)/dt));
+    const seen=[];
+    for(let k=from;k<Math.min(stop,from+16);k++)if(f[k]?.pitch&&f[k].conf>.2)seen.push(f[k]);
+    if(seen.length<4)continue;
+    const pitch=seen.map(x=>x.pitch).sort((x,y)=>x-y)[seen.length>>1],conf=seen.reduce((v,x)=>v+x.conf,0)/seen.length;
+    let end=from,off=0;
+    for(let k=from;k<stop&&off<6;k++){if(f[k]?.pitch&&Math.abs(f[k].pitch-pitch)<1.7){off=0;end=k;}else off++;}
+    const e=Math.max(a.t+.06,end*dt);
+    // A melody change at the same moment sets a sung or played note apart from a drum.
+    while(m<events.length&&events[m].t<a.t-.07)m++;
+    let sung=0;for(let k=m;k<events.length&&events[k].t<a.t+.09;k++)sung=Math.max(sung,events[k].score);
+    out.push({t:a.t,pitch,conf,end:e,score:Math.min(1,.05+.35*Math.min(1,a.force)+.15*conf+.6*sung)});
+  }
+  let j=0;
+  for(const e of events){
+    while(j<attacks.length&&attacks[j].t<e.t-.09)j++;
+    if(e.score>.8&&!(j<attacks.length&&attacks[j].t<e.t+.09))out.push({...e,score:e.score*.8});
+  }
+  return out.sort((x,y)=>x.t-y.t);
 }
 export function arrange(data,level='normal'){
   const easy=level==='easy',hard=level==='hard';
@@ -356,8 +385,12 @@ export function arrange(data,level='normal'){
   }
   return result;
 }
-export function fromMono(samples,sr=11025,level='normal'){
-  const data=extractMix(samples,sr);
+// The usual way in: the whole 44.1 kHz mix.
+export function fromWave(pcm,level='normal'){
+  return fromMono(quarterRate(pcm),11025,level,hearAttacks(pcm));
+}
+export function fromMono(samples,sr=11025,level='normal',attacks=null){
+  const data=extractMix(samples,sr,attacks);
   const charts={};
   for(const mode of ['easy','normal','hard'])charts[mode]=arrange(data,mode);
   return {bpm:data.beat.bpm,notes:charts[level],charts,...(data.beat.tempoMap?{tempoMap:data.beat.tempoMap}:{})};
