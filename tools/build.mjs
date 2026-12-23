@@ -21,7 +21,7 @@ export function buildEdition(name,songs=readSongs(ROOT,name)){
   if(code.includes('</script'))throw Error('Script would close early');
   const host=rest.sdk?' '+new URL(rest.sdk).origin:'';
   let html=read('src/page.html');
-  for(const [slot,text] of [['<!-- TITLE -->',title],['<!-- SDK_HOST -->',host],['/* STYLE */',read('src/game.css')+read('src/poster.css')],['/* GAME */','\n'+code+'\n']]){
+  for(const [slot,text] of [['<!-- TITLE -->',title],['<!-- SDK_HOST -->',host],['/* STYLE */',read('src/game.css')+read('src/layout.css')],['/* POSTER */',read('src/poster.css')],['/* GAME */','\n'+code+'\n']]){
     if(html.split(slot).length!==2)throw Error('Missing slot '+slot);
     html=html.replace(slot,()=>text);
   }
@@ -32,13 +32,13 @@ export function buildEdition(name,songs=readSongs(ROOT,name)){
 function write(name){
   const {html,songs}=buildEdition(name),out=path.join(ROOT,'dist',name);
   fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-  const page=name==='toy'?'index.html':'旋律试打.html';
+  const page=name==='toy'?'index.html':'万曲召来.html';
   const files=[[page,Buffer.from(html)],...songs.map(s=>['songs/'+s.id+'.js',Buffer.from(songScript(s))])];
   if(name==='open')files.push(['使用说明.txt',Buffer.from('\ufeff'+read('docs/使用说明.txt').replace(/\n/g,'\r\n'))],
     ['歌曲署名.txt',Buffer.from('\ufeff'+creditText(songs).replace(/\n/g,'\r\n'))],
     ['LICENSE.md',Buffer.from(read('LICENSE.md'))]);
   for(const [file,data] of files){fs.mkdirSync(path.dirname(path.join(out,file)),{recursive:true});fs.writeFileSync(path.join(out,file),data);}
-  const pack=zip(files),target=path.join(ROOT,'dist',name==='toy'?'旋律试打-Toy.zip':'旋律试打-本地版.zip');
+  const pack=zip(files),target=path.join(ROOT,'dist',name==='toy'?'万曲召来-Toy.zip':'万曲召来-本地版.zip');
   fs.writeFileSync(target,pack);
   if(name==='toy'&&pack.length>50e6)throw Error('Toy 包超过 50 MB');
   console.log(name.padEnd(5),page,Buffer.byteLength(html),'字节，歌曲',songs.length+1,'首，压缩包',pack.length,'字节');

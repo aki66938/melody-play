@@ -1,23 +1,23 @@
-// The poster behind the notes: flat colour, one big shape, one big word.
+// The poster look: flat colour, one big shape, one big word, notes as stickers.
 // Every song title picks its own colours, so an imported song needs no artwork.
-export const INK='#111111';
+const INK='#111111';
 // ground, pop. Both stay light enough for black type.
 const THEMES=[['#ff5f3f','#ffe04a'],['#ffd21f','#ff7fb2'],['#55bcff','#fff04f'],['#ff9ccb','#7fe3ff'],
   ['#35d9a0','#ff8f5a'],['#b7a1ff','#d9ff4d'],['#f4eee1','#ff6242'],['#c8f23c','#ff93d2']];
 const FONT='"Arial Black","Segoe UI Black","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
 const tau=Math.PI*2;
 
-export function themeOf(song){
+function themeOf(song){
   if(song.theme!=null)return THEMES[song.theme%THEMES.length];
   let id=2166136261;
   for(const c of song.title)id=Math.imul(id^c.codePointAt(0),16777619);
   return THEMES[(id>>>0)%THEMES.length];
 }
 // Chinese system fonts stop at bold. A stroke in the same colour makes them poster weight.
-function heavy(c,text,x,y,size){
+export function heavy(c,text,x,y,size){
   c.lineWidth=size*.035;c.lineJoin='round';c.strokeText(text,x,y);c.fillText(text,x,y);
 }
-const setFont=(c,size)=>{c.font='900 '+size+'px '+FONT;};
+export const setFont=(c,size)=>{c.font='900 '+size+'px '+FONT;};
 // Words stay whole when they fit. Chinese and Japanese may break anywhere.
 function wrap(c,text,width){
   const lines=[];let line='';
@@ -33,7 +33,7 @@ function wrap(c,text,width){
   if(line.trim())lines.push(line.trimEnd());
   return lines;
 }
-function fit(c,text,width,height,largest){
+export function fit(c,text,width,height,largest){
   for(let size=largest;;size*=.93){
     setFont(c,size);const lines=wrap(c,text,width);
     if(size>=16&&(lines.length*size*1.08>height||lines.length>4))continue;
@@ -47,9 +47,10 @@ function fit(c,text,width,height,largest){
     return {size,lines:best.slice(0,4)};
   }
 }
-export function setupPoster(ctx){
-  let w=0,h=0,ratio=1,ground=THEMES[0][0],pop=THEMES[0][1],title='';
-  const cover=document.createElement('canvas'),count=document.createElement('canvas');
+export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starShape,linkStroke,clamp}){
+  const pal=['#36e28a','#ff7146','#4ab6ff','#c993ff'],gold='#ffd84a';
+  let w=0,h=0,r=1,ratio=1,mark=INK,listed=null,plan=[],ground=THEMES[0][0],pop=THEMES[0][1],title='';
+  const sheet=document.createElement('canvas'),count=document.createElement('canvas');
   let coverKey='',countKey='',clear=[0,0];
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
   // Three layouts. `beat` runs from 1 to 0 after each hit and pushes the shape.
@@ -70,7 +71,7 @@ export function setupPoster(ctx){
       }
     }
   ];
-  function size(width,height,scale,rows){w=width;h=height;ratio=scale;clear=rows;coverKey=countKey='';}
+  function size(z){({w,h,r,ratio,clear}=z);coverKey=countKey='';}
   function dress(song){
     [ground,pop]=themeOf(song);title=song.title;coverKey=countKey='';
     const root=document.documentElement.style;
@@ -82,7 +83,7 @@ export function setupPoster(ctx){
   }
   // Before the first beat the stage is simply the poster of the song.
   function paintCover(level,meta){
-    const c=canvasFor(cover),m=Math.max(14,w*.035);
+    const c=canvasFor(sheet),m=Math.max(14,w*.035);
     c.fillStyle=ground;c.fillRect(0,0,w,h);
     c.fillStyle=pop;c.beginPath();c.arc(w*.80,h*.70,Math.min(w*.42,h*.62),0,tau);c.fill();
     c.fillStyle=c.strokeStyle=INK;c.textBaseline='alphabetic';c.textAlign='left';
@@ -96,10 +97,10 @@ export function setupPoster(ctx){
     setFont(c,small);c.fillText(meta,m,h-m-small*.35);
     c.textAlign='right';c.fillText(level,w-m,h-m-small*.35);
   }
-  function drawCover(level,meta){
+  function cover(level,meta){
     const key=level+'/'+meta;
     if(key!==coverKey){coverKey=key;paintCover(level,meta);}
-    ctx.drawImage(cover,0,0,w,h);
+    ctx.drawImage(sheet,0,0,w,h);
   }
   function drawCombo(combo,hot,beat){
     if(combo<5)return;
@@ -125,10 +126,81 @@ export function setupPoster(ctx){
     ctx.fillStyle=hot?ground:pop;scenes[scene%scenes.length](ctx,beat);ctx.restore();
     drawCombo(combo,hot,beat);
   }
-  return {size,dress,drawCover,drawScene};
+  function backdrop({t,notes,g,feedback,hot,combo}){
+    if(notes!==listed){listed=notes;plan=sceneList(notes);}
+    const last=feedback.findLast(e=>e.ok),since=last?t-last.t:1;
+    mark=hot?'#ffffff':INK;
+    drawScene(plan[Math.min(g.at,notes.length-1)],hot,combo,since<0||since>.22?0:(1-since/.22)**2);
+  }
+  function warm(paint){for(const on of [true,false])for(const i of [0,1,2])paint(()=>drawScene(i,on,58,.5));}
+  // A hit stamps the poster: a flat ring, flying blocks and a word on a slab.
+  function burst(x,y,e,t){
+    const age=(t-e.t)*(e.n.roll?1.52:1);
+    if(age<0||age>.41)return;
+    const q=clamp(age/.30,0,1),out=1-(1-q)**3;
+    const best=e.quality===0,wide=e.n.type==='pair'?1.3:1,arrowCol=pal[e.n.k];
+    ctx.save();ctx.translate(x,y);
+    if(e.ok&&q<1){
+      const radius=r*(.7+out*(e.quality<2?1.25:.5))*wide;
+      if(e.quality<2&&age<.10)circle(0,0,r*1.25*wide,'#fff');
+      circle(0,0,radius,mark,Math.max(.6,(1-q)*r*(best?.42:.24)));
+      if(e.quality<2)for(let i=0;i<(best?10:6);i++){
+        const z=r*(best?.34:.26)*(1-q),d=radius+r*(i%2?.55:.25)*out+z;
+        ctx.save();ctx.rotate(i*tau/(best?10:6)+.19);ctx.translate(d,0);
+        ctx.fillStyle=INK;ctx.fillRect(-z*.9,-z*.62,z*1.8,z*1.24);
+        ctx.fillStyle=i%2?'#fff':arrowCol;ctx.fillRect(-z*.62,-z*.36,z*1.24,z*.72);ctx.restore();
+      }
+    }
+    ctx.globalAlpha=clamp((.41-age)/.10,0,1);
+    ctx.translate(0,-out*r*.30);
+    const pop=1+.22*Math.max(0,1-age/.09);
+    ctx.scale(pop,pop);ctx.rotate(-.07);
+    const size=clamp(r*.74,12,23);
+    ctx.font='900 '+size+'px "Arial Black","Segoe UI",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const half=ctx.measureText(e.grade).width/2+size*.38,tall=size*(e.detail?2.05:1.36);
+    ctx.fillStyle='#fff';ctx.fillRect(-half-2,-size*.70-2,half*2+4,tall+4);
+    ctx.fillStyle=INK;ctx.fillRect(-half,-size*.70,half*2,tall);
+    ctx.fillStyle=e.col;ctx.fillText(e.grade,0,size*.02);
+    if(e.detail)word(e.detail,0,size*.86,clamp(r*.44,10,13),'#fff',700);
+    ctx.restore();
+  }
+  return {pal,gold,ink:INK,size,dress,cover,backdrop,warm,burst,
+    strong:2.6,thin:1.4,starTimer:gold,starTag:gold,linkDot:INK,linkTrail:INK,pathWidth:2,pathColor:()=>mark,
+    edge:(col,first)=>first?'#fff':'#ffffff80',waiting:(col,first)=>first?col:INK,
+    tag:keep=>keep?INK:'#fff',fade:(j,roll)=>Math.max(roll?.9:.80,.96-.06*j),
+    // A sticker: white edge, black line, flat colour.
+    arrow(g,k,m,col){
+      for(const [grow,color] of [[.70,'#fff'],[.43,INK]]){
+        g.save();g.translate(m,m);g.rotate(k*Math.PI/2);g.scale(r*.80,r*.80);arrow(g);
+        g.lineWidth=grow;g.strokeStyle=color;g.stroke();g.restore();
+      }
+      icon(k,m,m,r*.80,col,col,g);
+    },
+    beam(a,b,y,k,strong){line(a,y,b,y,r*.52,INK);line(a,y,b,y,r*.16,strong?'#fff':'#ffffffa0');},
+    diamond(frame,x,y,k,on,first){
+      trace(frame,x,y,r*1.22);ctx.fillStyle=INK;ctx.fill();
+      trace(frame,x,y,r*.92);
+      if(on){ctx.fillStyle=pal[k];ctx.fill();}
+      stroke(first?'#fff':'#ffffff80',first?2.6:1.4);
+      icon(k,x,y,.45*r,on?INK:pal[k],on?INK:first?pal[k]:INK);
+    },
+    star(x,y,size,col,filled,moving){
+      if(moving)starShape(x,y,size*1.42,INK,'#fff');
+      starShape(x,y,size,filled?col:INK,filled?INK:col);
+    },
+    starRing(rim,rx,ry,first){rim(rx*1.26,ry*1.26,0,tau,INK);rim(rx,ry,0,tau,first?'#fff':'#ffffff80',first?2.6:1.4);},
+    face(frame,x,y,size,col,first){trace(frame,x,y,size*(first?1.26:1.2));ctx.fillStyle=INK;ctx.fill();},
+    plate(x,y,width,height,keep){ctx.fillStyle=keep?gold:INK;ctx.fillRect(x-width/2,y-height/2,width,height);},
+    link(a,b,u){linkStroke(a,b,0,1,8,INK);linkStroke(a,b,0,1,3,'#fff');if(u>0)linkStroke(a,b,0,u,4,gold);},
+    runLine(a,b,col){line(a.x,a.y,b.x,b.y,5,INK);line(a.x,a.y,b.x,b.y,2.2,col);},
+    holdBack(tracer,o,head,tail){tracer(o,head,tail,.66*r,INK);},
+    holdEnd(x,y){circle(x,y,r*.72,INK);circle(x,y,r*.58,'#fff',2);},
+    trail(tracer,o,head,tail,col){tracer(o,head,tail,r*.34,mark);tracer(o,head,tail,r*.16,col);}
+  };
 }
 // Change the layout at the start of a phrase, at most every eight seconds.
-export function sceneList(notes){
+function sceneList(notes){
   let scene=0,since=notes[0]?.t??0;
   return notes.map((n,i)=>{
     if(i&&n.phrase!==notes[i-1].phrase&&n.t-since>=8){scene++;since=n.t;}

@@ -13,6 +13,7 @@ import {setupControls} from './app/controls.js';
 import {setupChartPanel} from './app/chart-panel.js';
 import {setupSoundPanel} from './app/sound-panel.js';
 import {setupMenu} from './app/menu.js';
+import {setupTheme} from './app/theme.js';
 import {setupLibrary,openFirst} from './app/library.js';
 
 views.stage=setupStage($('stage'));
@@ -22,7 +23,7 @@ views.lab=setupStarLab($,(kind,k=0)=>{
   if($('sfx').checked)blip(bank=>{if($('starLab').open)bank.play(kind,k,0,{tone:kind==='link'?[0,2,4,7][k]:kind==='linkEnd'?7:0});});
 });
 audio.onInterrupt=()=>{pause();hint('声音被系统中断，点「继续」接着打。',true);};
-setupControls();setupChartPanel();setupSoundPanel();setupMenu();setupLibrary();
+setupControls();setupChartPanel();setupSoundPanel();setupMenu();setupTheme();setupLibrary();
 new ResizeObserver(()=>{views.stage.resize();repaint();}).observe($('stage'));
 
 for(const id of ['auto','practice'])$(id).onchange=()=>{

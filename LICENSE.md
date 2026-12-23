@@ -1,6 +1,6 @@
 # 许可说明
 
-Required Notice: Copyright 2026 aki66938（旋律试打 / melody-play）
+Required Notice: Copyright 2026 aki66938（万曲召来 / melody-play）
 
 本项目**公开源码，禁止商用**。不同内容适用不同许可：
 
@@ -10,7 +10,7 @@ Required Notice: Copyright 2026 aki66938（旋律试打 / melody-play）
 | 画面、图标、文档、示例曲《折返点》和它的谱面 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 要署名，不能商用，改编后用同样的许可分享 |
 | `songs/` 里的歌曲 | 各首歌自己的许可，见各自的 `song.json` | 本项目的许可不适用于这些歌 |
 
-名称「旋律试打」和图标不随以上许可授权。发布修改版请换一个名字和图标，并写明改自本项目。
+名称「万曲召来」和图标不随以上许可授权。发布修改版请换一个名字和图标，并写明改自本项目。
 
 下面是 PolyForm Noncommercial 1.0.0 全文，以英文原文为准。CC BY-NC-SA 4.0 全文见仓库的 `licenses/` 文件夹或上面的链接。
 

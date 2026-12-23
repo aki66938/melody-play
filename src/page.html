@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'<!-- SDK_HOST -->; worker-src blob:; img-src data:">
 <title><!-- TITLE --></title>
 <style>/* STYLE */</style>
+<style id="posterStyle">/* POSTER */</style>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -18,7 +19,7 @@
 </defs></svg>
 <main>
   <header>
-    <div class="brand"><svg viewBox="0 0 43 42" aria-hidden="true"><path fill="#67f3d6" d="M1 30 13 8h8L9 30zM11 36 29 3h8L19 36z"/><path fill="#ffbc76" d="M33 15Q34 26 43 27Q34 28 33 39Q32 28 22 27Q32 26 33 15"/></svg><h1>旋律试打<small>RHYTHM PLAY</small></h1></div>
+    <div class="brand"><svg viewBox="0 0 43 42" aria-hidden="true"><path fill="#67f3d6" d="M1 30 13 8h8L9 30zM11 36 29 3h8L19 36z"/><path fill="#ffbc76" d="M33 15Q34 26 43 27Q34 28 33 39Q32 28 22 27Q32 26 33 15"/></svg><h1>万曲召来<small>MELODY PLAY</small></h1></div>
     <div class="levels" role="group" aria-label="谱面难度">
       <button data-level="easy" aria-label="入门" aria-pressed="false" title="入门 · 只打单键，切换后从头开始">入门<span></span></button>
       <button data-level="normal" aria-label="标准" aria-pressed="true" title="标准 · 旋律与长按、双押，切换后从头开始">标准<span></span></button>
@@ -39,7 +40,7 @@
           <div class="mainScore"><small>得分</small><b id="score">0000000</b></div>
         </div>
       </div>
-      <div id="readout" hidden><strong id="rank"></strong><span id="accuracy"></span></div>
+      <div id="readout" hidden><strong id="rank">PERFECT</strong><span id="accuracy">早晚 0 ms</span></div>
       <div id="holdRail" hidden><b id="holdLabel"></b><div><i id="holdFill"></i></div><span id="holdTime"></span></div>
       <div class="meterRow">
         <div class="energy"><span>能量</span><div class="track"><i id="energy"></i></div></div>
@@ -52,7 +53,7 @@
       <div id="left" class="pad" aria-label="左手 WASD"></div>
       <div class="mid">
         <b id="next">正在出谱</b><small id="guide">箭头重合时按键</small>
-        <div class="ctrl"><button id="back" title="从头开始" aria-label="从头开始"><svg><use href="#i-retry"/></svg></button><button id="play" class="primary" disabled>开始试打</button></div>
+        <div class="ctrl"><button id="back" title="从头开始" aria-label="从头开始"><svg><use href="#i-retry"/></svg></button><button id="play" class="primary" disabled>开始演奏</button></div>
       </div>
       <div id="right" class="pad" aria-label="右手方向键"></div>
     </div>
@@ -130,6 +131,8 @@
 </dialog>
 <dialog id="settings" aria-labelledby="settingsTitle">
   <form method="dialog"><h2 id="settingsTitle">设置</h2><button aria-label="关闭设置">×</button></form>
+  <h3>主题</h3>
+  <div class="themes" role="group" aria-label="画面主题"><button data-look="poster"><i></i><span>海报</span></button><button data-look="neon"><i></i><span>霓虹</span></button></div>
   <h3>玩法</h3>
   <label class="set"><span>自动演示<small>看电脑打一遍，不计成绩</small></span><input id="auto" type="checkbox"></label>
   <label class="set"><span>练习模式<small>能量耗尽也能打完，不计成绩</small></span><input id="practice" type="checkbox"></label>

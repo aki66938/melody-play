@@ -128,7 +128,7 @@ export function repaint(){
     meta:st.tempoOverview+(st.seed?' · 随机谱':'')});
 }
 export function playText(){
-  const word=st.busy?'请稍等…':st.done?'再来一次':st.playing?'暂停':st.pre?($('auto').checked?'播放演示':$('practice').checked?'开始练习':'开始试打'):'继续';
+  const word=st.busy?'请稍等…':st.done?'再来一次':st.playing?'暂停':st.pre?($('auto').checked?'播放演示':$('practice').checked?'开始练习':'开始演奏'):'继续';
   $('stage').classList.toggle('touchPlaying',st.playing);
   $('play').innerHTML='<svg><use href="#i-'+(st.playing?'pause':'play')+'"/></svg>'+word+' <span>空格</span>';
 }
