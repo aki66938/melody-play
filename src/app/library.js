@@ -6,7 +6,7 @@ import {listSongs,saveSong,songAudio,removeSong,songId,isLasting} from '../songs
 import {packChart,readChart,shiftChart} from '../songs/chart-file.js';
 import {matchPrint} from '../songs/align.js';
 import {$,timeText,hint,isChinese,openDialog,setting} from './dom.js';
-import {st} from './state.js';
+import {st,views} from './state.js';
 import {listenTo} from './audio.js';
 import {lock} from './hud.js';
 import {pause,reset} from './round.js';
@@ -19,6 +19,7 @@ let stopImport=false;
 function put(song,clip,analysis){
   Object.assign(st,{song,clip,analysis,seed:0});
   listenTo(clip);
+  views.stage.dress(song);
   $('title').textContent=song.title;
   $('duration').textContent=timeText(clip.duration);
   useLevel(st.level);

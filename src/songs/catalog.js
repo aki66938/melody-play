@@ -6,7 +6,7 @@ import {readChart,shiftChart} from './chart-file.js';
 
 export const SONGS=[];
 export const DEMO_CHART=null;
-export const DEMO={id:'turning-point',title:'折返点',credit:'原创示例曲，由程序合成',duration:25.6,boards:{easy:1,normal:2,hard:3}};
+export const DEMO={id:'turning-point',title:'折返点',credit:'原创示例曲，由程序合成',duration:25.6,theme:0,boards:{easy:1,normal:2,hard:3}};
 
 function synthClip(){
   const d=demo(),clip=new AudioBuffer({numberOfChannels:1,length:d.pcm.length,sampleRate:d.sr});

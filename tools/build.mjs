@@ -21,7 +21,7 @@ export function buildEdition(name,songs=readSongs(ROOT,name)){
   if(code.includes('</script'))throw Error('Script would close early');
   const host=rest.sdk?' '+new URL(rest.sdk).origin:'';
   let html=read('src/page.html');
-  for(const [slot,text] of [['<!-- TITLE -->',title],['<!-- SDK_HOST -->',host],['/* STYLE */',read('src/game.css')],['/* GAME */','\n'+code+'\n']]){
+  for(const [slot,text] of [['<!-- TITLE -->',title],['<!-- SDK_HOST -->',host],['/* STYLE */',read('src/game.css')+read('src/poster.css')],['/* GAME */','\n'+code+'\n']]){
     if(html.split(slot).length!==2)throw Error('Missing slot '+slot);
     html=html.replace(slot,()=>text);
   }

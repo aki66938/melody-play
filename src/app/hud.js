@@ -6,6 +6,7 @@ import {st,views} from './state.js';
 import {toSong} from './audio.js';
 
 export const pads=new Map();
+const LEVELS={easy:'入门',normal:'标准',hard:'挑战'};
 
 function badges(label,count,current,start,first,flip){
   const guide=$('guide');let key=first;
@@ -65,15 +66,19 @@ export function showHit(e,head,hit){
   $('readout').dataset.short=ok?(head?'按住':timing):e.why;
   $('readout').style.color=col;
 }
-function scoreboard(t,at,n,auto){
-  const g=st.judge,s=st.book.state,c=st.plan.chance,board=$('live').querySelector('.board');
-  const hot=c&&g.at>=c.l&&g.at<=c.r&&t>=c.start-.116;
+// The highlight section is on while its notes are being judged.
+function isHot(t){
+  const c=st.plan.chance,g=st.judge;
+  return !!c&&g.at>=c.l&&g.at<=c.r&&t>=c.start-.116;
+}
+function scoreboard(t,at,n,auto,hot){
+  const g=st.judge,s=st.book.state,board=$('live').querySelector('.board');
   const banner=st.payout&&t<st.paidUntil?st.payout:hot?'高潮段 ×2':auto?'自动演示':$('practice').checked?'练习模式':'';
   const tag=[g.at,!!g.held,g.part?.key,g.carry?.key,banner,s.judged,s.score,st.playing,st.pre].join('/');
   if(st.lastRead===tag)return;
   st.lastRead=tag;
   $('mode').textContent=banner;
-  $('mode').classList.toggle('hot',!!hot);board.classList.toggle('hot',!!hot);
+  $('mode').classList.toggle('hot',hot);board.classList.toggle('hot',hot);board.classList.toggle('cover',st.pre);
   const goal=RANKS.find(o=>o.score>s.score)||RANKS.at(-1);
   $('goalText').textContent=goal.score===PASS?'通关':goal.name;
   $('hits').textContent=Math.floor(s.score/1000)/10+' / '+goal.score/10000+' 万';
@@ -107,10 +112,10 @@ function lightPads(t,n){
 }
 export function repaint(){
   if(st.done||!st.judge||!st.clip)return;
-  const at=toSong(),t=at-st.shift,n=st.judge.n,auto=$('auto').checked;
+  const at=toSong(),t=at-st.shift,n=st.judge.n,auto=$('auto').checked,hot=isHot(t);
   $('elapsed').style.width=Math.min(100,Math.max(0,100*at/st.clip.duration))+'%';
   const now=timeText(at);if($('now').textContent!==now)$('now').textContent=now;
-  holdMeter(t);scoreboard(t,at,n,auto);lightPads(t,n);
+  holdMeter(t);scoreboard(t,at,n,auto,hot);lightPads(t,n);
   const latest=st.feedback[st.feedback.length-1],hide=!latest||t-latest.t>.72;
   if($('readout').hidden!==hide)$('readout').hidden=hide;
   if(st.analysis?.tempoMap?.length){
@@ -118,7 +123,8 @@ export function repaint(){
     const label=!st.pre&&part?Math.round(part.bpm*10)/10+' BPM · '+st.notes.length+' 个音符':st.tempoOverview;
     if($('meta').textContent!==label)$('meta').textContent=label;
   }
-  views.stage.draw({g:st.judge,t,notes:st.notes,feedback:st.feedback,pre:st.pre,lead:st.lead,limit:st.limit});
+  views.stage.draw({g:st.judge,t,notes:st.notes,feedback:st.feedback,pre:st.pre,lead:st.lead,limit:st.limit,
+    hot,combo:st.book.state.combo,level:LEVELS[st.level],meta:st.tempoOverview});
 }
 export function playText(){
   const word=st.busy?'请稍等…':st.done?'再来一次':st.playing?'暂停':st.pre?($('auto').checked?'播放演示':$('practice').checked?'开始练习':'开始试打'):'继续';
