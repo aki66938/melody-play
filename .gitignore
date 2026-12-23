@@ -2,13 +2,12 @@ dist/
 node_modules/
 .DS_Store
 Thumbs.db
-# 作者不允许单独分发音频，只在本机打包时使用
-songs/shining-star/audio.mp3
-songs/burning-heart/audio.mp3
-songs/12345/audio.mp3
-songs/tera-io/audio.mp3
-songs/aleph-0/audio.mp3
-songs/mopemope/audio.mp3
-songs/marenol/audio.mp3
-songs/honey-lemon/audio.mp3
-songs/summer-triangle/audio.mp3
+# 第三方歌曲的音频只在本机打包进 B 站版，不进仓库
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.flac
+*.opus
+*.aac
+*.zip

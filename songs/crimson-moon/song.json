@@ -11,8 +11,7 @@
   "origin": "作者自己的免费音乐站 PeriTune，2023-12-07",
   "changes": "转为 MP3",
   "editions": [
-    "toy",
-    "open"
+    "toy"
   ],
   "order": 7,
   "boards": {}

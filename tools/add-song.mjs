@@ -24,7 +24,7 @@ if(!v.origin)stop('缺少 --origin。写明这首歌最早在哪里发表。为�
 if(/ND/.test(v.license))stop('带 ND（禁止演绎）的许可不适合配谱，请先取得作者书面同意，再用 --license "作者授权"。');
 if(/SA/.test(v.license)&&!v['share-alike-ok'])stop('带 SA 的歌曲要求演绎作品用同样的许可。先和作者确认，再加 --share-alike-ok。');
 if(!CC[v.license]&&!v.permission)stop('不认识的许可。如果是作者单独同意的，用 --permission 写明在哪里、什么时候、同意了什么。');
-const editions=(v.editions||'toy,open').split(',');
+const editions=(v.editions||'toy').split(',');
 if(!editions.every(e=>['toy','open'].includes(e)))stop('--editions 只能是 toy、open 或 toy,open。');
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dir=path.join(root,'songs',v.id);

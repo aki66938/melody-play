@@ -3,6 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {readSongs} from '../tools/songs.mjs';
 import {buildEdition} from '../tools/build.mjs';
 import {zip} from '../tools/zip.mjs';
 import {demo} from './fixtures/demo-synth.js';
@@ -43,4 +46,10 @@ test('A perfect run of the demo scores 1,000,000',()=>{
 test('ZIP entries are listed with their real sizes',()=>{
   const z=zip([['一.txt',Buffer.from('a'.repeat(500))],['b/c.js',Buffer.from('x')]]);
   assert.equal(z.readUInt32LE(0),0x04034b50);assert.equal(z.readUInt16LE(z.length-12),2);
+});
+test('No audio is tracked by git, and third-party songs stay out of the open edition',t=>{
+  const root=path.resolve(import.meta.dirname,'..'),git=spawnSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'});
+  if(git.status)return t.skip('不是 git 仓库');
+  assert.deepEqual(git.stdout.split('\0').filter(f=>/\.(mp3|wav|ogg|m4a|flac|opus|aac|zip)$/i.test(f)),[]);
+  assert(readSongs(root,'open').every(s=>s.artist==='aki66938'));
 });
