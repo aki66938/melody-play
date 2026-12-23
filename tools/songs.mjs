@@ -12,6 +12,8 @@ export function readSongs(root,edition){
     if(!info.license?.name||!info.source)fail('缺少许可或来源');
     if(!info.origin)fail('缺少 origin（首发出处）。为商业音游写的独占供曲不能收录');
     if(!info.editions?.every(e=>['toy','open'].includes(e)))fail('editions 只能是 toy 或 open');
+    // A song on hold stays here with its reason and goes into no edition.
+    if(info.held)continue;
     if(edition!=='local'&&!info.editions.includes(edition))continue;
     const audio=fs.readdirSync(path.join(dir,id)).find(f=>f.startsWith('audio.')&&TYPES[path.extname(f)]);
     // Songs whose audio may not be passed on are left out of the repository.
