@@ -229,7 +229,7 @@ dialog form button{font-size:23px;line-height:1.1;padding:3px 9px}dialog p{font-
 .helps,#labKeys,#labKeys>div,.labModes,.labMode,#labStars{display:flex;align-items:center}
 .helps{gap:15px;flex-shrink:0}
 #starOpen{gap:6px;padding:5px;font-size:inherit}#starOpen.hasStars,.starText{color:#ffe09a}
-#stage.touchPlaying,#labLane,#labKeys{touch-action:none;user-select:none;-webkit-user-select:none}
+#field.touchPlaying,#labLane,#labKeys{touch-action:none;user-select:none;-webkit-user-select:none}
 .pad .starReady{--color:#ffe18d}
 .pad button.starReady{box-shadow:inset 0 0 12px #ffe19a35,0 0 0 3px #1d1d35,0 0 0 5px #ffdc8b,0 0 26px #ffcb732f}
 .pad button.starReady kbd{background:#ffdb82;color:#191833;border-color:#fff1bb}

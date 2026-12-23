@@ -5,17 +5,16 @@ body{background:#111}
 button,.board,#results,dialog,.levels,.levels button,.sources,.sources button,#seedBox label,.labModes,.labModes button,#labLane,#labKeys button,#pointTable,#thresholds,#scoreDetails,#starSummary,#advancedHelp,.songList li.current,#origin,.track,.track i,.track div,.resultTrack,.resultTrack i,.countItem div,.countItem i,#holdRail div,#holdRail i,#chanceRange,#guide.roll span,#play span{border-radius:0}
 button{background:#262626;border:0;font-weight:700}
 button.text{background:none;color:#fff;text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:2px;text-underline-offset:5px}
-h1{font-family:var(--black);font-weight:900;letter-spacing:0}h1 small{font-family:var(--black);color:var(--main);letter-spacing:.12em}
-.brand path{fill:var(--main)}.brand path+path{fill:var(--hot)}
+h1{font-family:var(--black);font-weight:900;letter-spacing:0}h1 small{font-family:var(--black);letter-spacing:.12em}
+.brand path,.brand path+path{fill:var(--tone)}
 .levels,.sources{background:none;border:0;padding:0;gap:2px}
 .levels button,.sources button{background:#262626;color:#d2d2d2}
-.levels [aria-pressed=true],.levels [data-level=easy][aria-pressed=true],.levels [data-level=hard][aria-pressed=true]{background:var(--main);color:#111;box-shadow:none;font-weight:800}
+.levels [aria-pressed=true],.levels [data-level=easy][aria-pressed=true],.levels [data-level=hard][aria-pressed=true]{background:#fff;color:#111;box-shadow:none;font-weight:800}
 .sources [aria-pressed=true],#random[aria-pressed=true]{background:#fff;color:#111;box-shadow:none}
 #seedBox label{background:#262626;border:0;color:#fff}#seed{color:#fff}#reroll{color:var(--main)}#reroll:hover{background:#262626}
-.primary{background:var(--main);color:#111;box-shadow:none;font-weight:800}#play span{border-color:#1118}
+.primary{background:#fff;color:#111;box-shadow:none;font-weight:800}#play span{border-color:#1118}
 
-.board,#results{border:0;box-shadow:none;background:var(--main)}
-.board{--on:#111;color:var(--on)}.board.hot{--on:#fff;box-shadow:none}.board.danger{box-shadow:0 0 0 4px #fff}
+:root{--on:#111;--onhot:#fff}.board{--on:var(--tone);color:var(--tone)}body.ended{--tone:#111}#results:before{background:var(--main)}
 .bar{background:none}.song b{font-family:var(--black);font-weight:900}
 .board #meta,.board small{color:var(--on);font-weight:600}
 .status b,.mainScore b{font-family:var(--black);font-weight:900;color:var(--on);letter-spacing:0}.mainScore b{font-size:28px}

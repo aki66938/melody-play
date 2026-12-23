@@ -11,7 +11,6 @@ html[data-theme]:not([data-theme=poster]){color:var(--ink);background:var(--bg)}
 :not([data-theme=poster])>body button{background:var(--key);border:1px solid var(--border);border-radius:var(--round);color:var(--ink)}
 :not([data-theme=poster])>body button.text,:not([data-theme=poster])>body dialog form button{background:none;border-color:transparent;color:var(--dim)}
 :not([data-theme=poster])>body .brand path{fill:var(--main)}:not([data-theme=poster])>body .brand path+path{fill:var(--hot)}
-:not([data-theme=poster])>body h1 small{color:var(--main)}
 :not([data-theme=poster])>body :is(.levels,.sources,.labModes){background:var(--key);border:1px solid var(--border);border-radius:var(--round)}
 :not([data-theme=poster])>body :is(.levels,.sources,.labModes) button{background:none;border-color:transparent;color:var(--dim)}
 :not([data-theme=poster])>body :is(.levels,.sources,.labModes) button[aria-pressed=true]{background:var(--main);color:var(--onmain);box-shadow:none}
@@ -20,14 +19,16 @@ html[data-theme]:not([data-theme=poster]){color:var(--ink);background:var(--bg)}
 :not([data-theme=poster])>body #seedBox label{background:var(--key);border-color:var(--border);color:var(--ink)}:not([data-theme=poster])>body #seed{color:var(--ink)}
 :not([data-theme=poster])>body #reroll{background:none;border:0;color:var(--main)}
 
-:not([data-theme=poster])>body :is(.board,#results){background:var(--panel);border:var(--edge);border-radius:var(--round);box-shadow:var(--glow)}
-:not([data-theme=poster])>body .board{--tone:var(--on);color:var(--tone)}:not([data-theme=poster])>body .board.hot{--tone:var(--onhot)}
-:not([data-theme=poster])>body .board.danger{outline:3px solid #ff4d6d}
+:not([data-theme=poster])>body .board{color:var(--tone)}
+:not([data-theme=poster])>body :is(.brand h1,.mid b,#guide){text-shadow:var(--shade,none)}
 :not([data-theme=poster])>body .bar{background:none}
 :not([data-theme=poster])>body .board :is(#meta,small,#origin,.status b,.mainScore b,.meterRow,.narrow,.goal,#mode,#mode.hot){color:var(--tone);text-shadow:var(--shade,none)}
-:is([data-theme=sakura],[data-theme=sky],[data-theme=manga])>body .board{--shade:0 0 3px var(--halo),0 0 3px var(--halo),0 0 5px var(--halo)}
+:is([data-theme=sakura],[data-theme=sky],[data-theme=manga])>body:not(.ended){--shade:0 0 3px var(--halo),0 0 3px var(--halo),0 0 5px var(--halo)}
 :not([data-theme=poster])>body .song b{text-shadow:var(--shade,none)}
-[data-theme=sakura]>body .board.hot{--halo:#4b1d48}[data-theme=manga]>body .board.hot{--halo:#111}
+/* Clouds pass behind the lower rows of the sky, so those are written in dark ink. */
+[data-theme=sky]>body :is(.meterRow,.narrow){--tone:#0f2f66;--shade:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+[data-theme=sky]>body :is(.meterRow,.narrow) .track{background:#ffffffb0}
+[data-theme=sakura]>body.hot{--halo:#4b1d48}[data-theme=manga]>body.hot{--halo:#111}
 :not([data-theme=poster])>body .board :is(.meterRow,.narrow,#meta){font-weight:650}
 :not([data-theme=poster])>body .board .track{background:color-mix(in srgb,var(--tone) 22%,transparent);box-shadow:none}
 :not([data-theme=poster])>body .energy .track:after{display:none}

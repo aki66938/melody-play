@@ -11,21 +11,29 @@ import {mangaLook} from './look-manga.js';
 const LOOKS={poster:posterLook,neon:neonLook,sakura:sakuraLook,sky:skyLook,magic:magicLook,manga:mangaLook};
 export const LOOK_NAMES=Object.keys(LOOKS);
 
-export function setupStage(canvas) {
+// The canvas is the whole page. Notes keep to `field`, the free area between the controls.
+export function setupStage(canvas,field) {
   const ctx=canvas.getContext('2d'),main=ctx;
   const tau=Math.PI*2,clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
-  let w,h,r,ratio,top,H,look,pal,GOLD;
+  let shown=null,w,h,X=0,Y=0,pw,ph,r,ratio,top,H,look,pal,GOLD;
   function resize(){
-    w=canvas.clientWidth;h=canvas.clientHeight;ratio=Math.min(2,devicePixelRatio||1);
-    if(!w||!h)return;
-    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    const box=field.getBoundingClientRect(),page=canvas.getBoundingClientRect();
+    // The results page hides the field. Its last place is kept, so the scenery can still be drawn.
+    const away=!box.width||!box.height;
+    if(!page.width||away&&!w)return;
+    if(!away){w=box.width;h=box.height;X=box.left-page.left;Y=box.top-page.top;}
+    pw=page.width;ph=page.height;
+    ratio=Math.min(2,devicePixelRatio||1,Math.max(1,Math.sqrt(5e6/(pw*ph))));
+    canvas.width=Math.round(pw*ratio);canvas.height=Math.round(ph*ratio);
     const compact=matchMedia('(max-height:550px) and (min-width:621px)').matches;
-    top=compact?29:clamp(h*.20,59,74);H=h-top-(compact?37:53);
+    const head=compact?29:clamp(h*.20,59,74);
+    top=Y+head;H=h-head-(compact?37:53);
     r=clamp(Math.min(w*.038,H*.113),13,32);
-    look.size({w,h,r,ratio,top,H,clear:[top-6,compact?35:51]});
+    look.size({w:pw,h:ph,r,ratio,top,H,box:{x:X,y:Y,w,h}});
     ctx.setTransform(ratio,0,0,ratio,0,0);paintGlows();cold=true;
+    if(away)rest();
   }
-  function center(n){return [r+(w-r*2)*n.x,top+r*.49+(H-r*.98)*n.y];}
+  function center(n){return [X+r+(w-r*2)*n.x,top+r*.49+(H-r*.98)*n.y];}
   function line(x1,y1,x2,y2,width,col){
     ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
   }
@@ -69,7 +77,7 @@ export function setupStage(canvas) {
   function path(o,seconds) {
     const {n,x,y,travel}=o;
     const v=clamp(seconds/travel,0,1.18);
-    const dir=n.dir,edge=dir>0?h+r:-r;
+    const dir=n.dir,edge=dir>0?Y+h+r:Y-r;
     const span=Math.min(w,H*3.5);
     const dx=span*[.143,.066,.18][n.arc];
     const bend=span*[-.027,.054,-.042][n.arc];
@@ -260,7 +268,8 @@ export function setupStage(canvas) {
     const [u,v]=path(o,head),[tx,ty]=path(o,tail);
     const clarity=Math.hypot(u-focus.x,v-focus.y)/r;
     ctx.save();
-    ctx.globalAlpha=first?1:clamp((clarity-1)*.65,.10,.78);
+    // There is no frame to hide behind, so a note fades in as it leaves the edge.
+    ctx.globalAlpha=(first?1:clamp((clarity-1)*.65,.10,.78))*(held?1:clamp((1-wait/travel)*8,0,1));
     if(hold){
       look.holdBack(tracer,o,head,tail);
       tracer(o,head,tail,.41*r,col);
@@ -305,16 +314,16 @@ export function setupStage(canvas) {
   }
   // Two halves, because one full cover lets the browser skip what lies beneath.
   function halves(paint){
-    const cut=Math.round(h*ratio/2)/ratio;
-    for(const [y,size] of [[0,cut],[cut,h-cut]]){
-      ctx.save();ctx.beginPath();ctx.rect(0,y,w,size);ctx.clip();paint();ctx.restore();
+    const cut=Math.round(ph*ratio/2)/ratio;
+    for(const [y,size] of [[0,cut],[cut,ph-cut]]){
+      ctx.save();ctx.beginPath();ctx.rect(0,y,pw,size);ctx.clip();paint();ctx.restore();
     }
   }
   function draw(state){
     const {t,notes,g,feedback,pre,lead,limit}=state;
     if(!w||!h)return;
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.lineJoin='round';ctx.lineCap='round';shown=state;
     if(pre){
       const cover=()=>look.cover(state.level,state.meta);
       if(cold){cold=false;look.warm(halves);warmUp();halves(cover);}else cover();
@@ -354,11 +363,7 @@ export function setupStage(canvas) {
       target(show[j],false,false,null);
     }
     ctx.globalAlpha=1;
-    {
-      ctx.save();ctx.beginPath();ctx.rect(0,top-6,w,H+10);ctx.clip();
-      for(let j=show.length-1;j>0;j--)flying(show[j],false,false,show[0]);
-      ctx.restore();
-    }
+    for(let j=show.length-1;j>0;j--)flying(show[j],false,false,show[0]);
     if(g.carry){
       const {n,key}=g.carry,[x,y]=center(n),portion=clamp((t-n.t)/(n.carryUntil-n.t),0,1);
       trace(FRAMES.hexagon,x,y,r*.84);ctx.fillStyle=look.ink;ctx.fill();stroke('#ffffff50',2.5);
@@ -370,13 +375,16 @@ export function setupStage(canvas) {
     if(show.length){
       const now=()=>target(show[0],true,!!g.held,g.part);
       if(!g.held)now();
-      {
-        ctx.save();ctx.beginPath();ctx.rect(0,top-6,w,H+10);ctx.clip();
-        flying(show[0],true,!!g.held,show[0]);ctx.restore();
-      }
+      flying(show[0],true,!!g.held,show[0]);
       // While a key is down its ribbon slides in behind the frame, so the arrow stays readable.
       if(g.held)now();
     }
+  }
+  // Scenery alone, for the results page.
+  function rest(){
+    if(!shown||!w)return;
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=1;
+    look.backdrop({...shown,feedback:[],hot:false,combo:0});
   }
   // Looks draw with the same brushes as the stage.
   const brush={ctx,line,circle,arrow,icon,word,trace,stroke,starShape,linkStroke,clamp,tau};
@@ -387,5 +395,5 @@ export function setupStage(canvas) {
     resize();
   }
   function dress(next){song=next;look.dress(song);}
-  use('poster');return {draw,resize,dress,use};
+  use('poster');return {draw,resize,dress,use,rest};
 }

@@ -41,11 +41,11 @@ export function magicLook(brush){
     art({ctx,z,stamp,wake,strip,circle,tau}){
       const star=(i,x,y,d,turn=0)=>{const col=['#ffe08a','#c9a2ff','#8fd6ff'][i%3];stamp('star'+i%3,x,y,d,turn,c=>twinkle(c,col));};
       return {
-        cover(c){c.save();c.globalAlpha=.55;c.translate(z.w/2,z.h*.47);const s=Math.min(z.h*.46,z.w*.48);c.scale(s,s);seal(c,'#d9c2ff',true);c.restore();},
+        cover(c){c.save();c.globalAlpha=.55;const b=z.box;c.translate(b.x+b.w/2,b.y+b.h*.47);const s=Math.min(b.h*.56,z.w*.48);c.scale(s,s);seal(c,'#d9c2ff',true);c.restore();},
         live(t,beat,hot){
-          const {w,h}=z,d=Math.min(h*.92,w*.96)*(1+.03*beat);
+          const {w,h,box:b}=z,d=Math.min(b.h*1.12,w*.96)*(1+.03*beat);
           ctx.globalAlpha=(hot?.62:.34)+.16*beat;
-          stamp(hot?'sealHot':'seal',w/2,h*.5,d,t*(hot?.22:.09),c=>seal(c,hot?GOLD:'#bba4ff',true));
+          stamp(hot?'sealHot':'seal',b.x+b.w/2,b.y+b.h*.47,d,t*(hot?.22:.09),c=>seal(c,hot?GOLD:'#bba4ff',true));
           for(let i=0;i<14;i++){ctx.globalAlpha=.25+.6*Math.abs(Math.sin(t*(.6+rand(i,2))+i));star(i,rand(i,11)*w,rand(i,12)*h*.7,h*(.022+.03*rand(i,13)));}
         },
         // Two strands wind around each other, one gold and one in the colour of the key.

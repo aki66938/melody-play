@@ -78,7 +78,7 @@ function scoreboard(t,at,n,auto,hot){
   if(st.lastRead===tag)return;
   st.lastRead=tag;
   $('mode').textContent=banner;
-  $('mode').classList.toggle('hot',hot);board.classList.toggle('hot',hot);board.classList.toggle('cover',st.pre);
+  $('mode').classList.toggle('hot',hot);board.classList.toggle('hot',hot);document.body.classList.toggle('hot',hot);board.classList.toggle('cover',st.pre);
   const goal=RANKS.find(o=>o.score>s.score)||RANKS.at(-1);
   $('goalText').textContent=goal.score===PASS?'通关':goal.name;
   $('hits').textContent=Math.floor(s.score/1000)/10+' / '+goal.score/10000+' 万';
@@ -129,7 +129,7 @@ export function repaint(){
 }
 export function playText(){
   const word=st.busy?'请稍等…':st.done?'再来一次':st.playing?'暂停':st.pre?($('auto').checked?'播放演示':$('practice').checked?'开始练习':'开始演奏'):'继续';
-  $('stage').classList.toggle('touchPlaying',st.playing);
+  $('field').classList.toggle('touchPlaying',st.playing);
   $('play').innerHTML='<svg><use href="#i-'+(st.playing?'pause':'play')+'"/></svg>'+word+' <span>空格</span>';
 }
 const NEEDS_SONG=['play','auto','practice','back','offset','rulesOpen','starOpen','retry','toMenu','tryManual','fixed','random','reroll','seed','another'];

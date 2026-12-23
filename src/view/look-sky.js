@@ -30,7 +30,7 @@ export function skyLook(brush){
         live(t,beat){
           const {w,h}=z;
           for(let i=0;i<4;i++){
-            const x=((rand(i,7)+t*(.006+.004*i))%1.3-.15)*w,y=h*(.20+.13*i),s=Math.min(h,w*.6)*(.10+.04*rand(i));
+            const x=((rand(i,7)+t*(.006+.004*i))%1.3-.15)*w,y=h*(.30+.11*i),s=Math.min(h,w*.6)*(.10+.04*rand(i));
             ctx.globalAlpha=.55;for(let j=-2;j<=2;j++)puff(x+j*s*.7,y+Math.abs(j)*s*.13,s*(1.5-.3*Math.abs(j)));
           }
         },
@@ -38,7 +38,7 @@ export function skyLook(brush){
         trail(tracer,o,head,tail,col,path){
           const {r}=z,a=ctx.globalAlpha,L=.50;
           // A blue shade underneath keeps the trail visible in front of a white cloud.
-          ctx.globalAlpha=a*.55;strip(o,head,L,path,u=>r*(.8+1.5*u),'#4f9be0');
+          ctx.globalAlpha=a*.55;strip(o,head,L,path,u=>r*(.8+1.5*u)*Math.min(1,(1-u)*2.5),'#4f9be0');
           wake(o,head,L,.017,path,(x,y,u,i)=>{ctx.globalAlpha=a*Math.min(1,(1-u)*1.5);puff(x+(rand(i)-.5)*r*.7*u,y+(rand(i,1)-.5)*r*.5*u,r*(.95+1.35*u));});
           ctx.globalAlpha=a;strip(o,head,.20,path,u=>r*.44*(1-u),ink());strip(o,head,.18,path,u=>r*.24*(1-u),col);
         },

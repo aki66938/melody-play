@@ -9,6 +9,7 @@
 <style id="posterStyle">/* POSTER */</style>
 </head>
 <body>
+<canvas id="stage" aria-label="箭头到达目标、外圈走满时按键"></canvas>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
@@ -32,7 +33,7 @@
   </header>
   <section id="live">
     <div class="board">
-      <canvas id="stage" aria-label="箭头到达目标、外圈走满时按键"></canvas>
+      <div id="field"></div>
       <div class="bar">
         <div class="song"><b id="title"></b><em id="origin" hidden title="谱面由这台设备分析歌曲得出，换设备或换音频文件可能不同。成绩只记在本机。">本机生成谱</em><span id="meta">正在分析音乐…</span></div>
         <div class="status">

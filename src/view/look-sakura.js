@@ -25,7 +25,7 @@ export function sakuraLook(brush){
         c.lineTo(w,h);c.fill();
       });
       c.globalAlpha=1;
-      // Two boughs reach in from the upper corners.
+      // Two boughs reach in from the sides, below the song name and the score.
       const s=Math.min(w*.05,h*.095);
       for(const side of [1,-1]){
         c.save();if(side<0){c.translate(w,0);c.scale(-1,1);}
@@ -34,7 +34,7 @@ export function sakuraLook(brush){
           const X=x+Math.cos(a)*len,Y=y+Math.sin(a)*len;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+X)/2,(y+Y)/2-len*.12,X,Y);c.stroke();
           pts.push([X,Y],[(x+X)/2,(y+Y)/2]);if(deep)for(const d of [-.42,.5])bough(X,Y,a+d*(.8+.4*rand(deep,side)),len*.66,width*.6,deep-1);
         };
-        bough(-s*.4,h*(side>0?.04:.10),.32,s*(side>0?2.1:1.5),s*.16,3);
+        bough(-s*1.9,h*(side>0?.43:.47),side>0?.05:-.12,s*(side>0?2.1:1.5),s*.16,3);
         pts.forEach(([x,y],i)=>{for(let j=0;j<3;j++)flower(c,x+(rand(i,j)-.5)*s*1.1,y+(rand(i,j+9)-.5)*s,s*(.30+.18*rand(i,j+4)),rand(i,j)*6,['#fff2f7','#ffd3e4','#ffb3d0'][(i+j)%3],'#e0588f');});
         c.restore();
       }

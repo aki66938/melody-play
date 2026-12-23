@@ -24,7 +24,7 @@ export function makeLook(brush,cfg){
   function stamp(name,x,y,d,turn,paint){
     let s=sprites.get(name);
     if(!s){
-      const px=Math.max(2,Math.ceil(d*z.ratio));s=document.createElement('canvas');s.width=s.height=px;
+      const px=Math.min(1400,Math.max(2,Math.ceil(d*z.ratio)));s=document.createElement('canvas');s.width=s.height=px;
       const c=s.getContext('2d');c.scale(px/2,px/2);c.translate(1,1);c.lineCap=c.lineJoin='round';paint(c);sprites.set(name,s);
     }
     ctx.save();ctx.translate(x,y);if(turn)ctx.rotate(turn);ctx.drawImage(s,-d/2,-d/2,d,d);ctx.restore();
@@ -49,8 +49,8 @@ export function makeLook(brush,cfg){
   const tools={...brush,z,stamp,wake,strip};
   const art=cfg.art(tools);
   function paintCover(level,meta){
-    const c=canvasFor(sheet),{w,h,ratio}=z,m=Math.max(16,w*.05),small=Math.max(12,Math.min(20,h*.045)),T=cfg.title;
-    c.drawImage(scenes[0],0,0,w,h);art.cover?.(c);
+    const c=canvasFor(sheet),{ratio}=z,{w,h}=z.box,m=Math.max(16,w*.05),small=Math.max(12,Math.min(20,h*.045)),T=cfg.title;
+    c.drawImage(scenes[0],0,0,z.w,z.h);art.cover?.(c);c.translate(z.box.x,z.box.y);
     c.textAlign=T.align;c.textBaseline='alphabetic';
     const box=fit(c,title,w-m*2,h*.50,Math.min(h*.32,w*.18));setFont(c,box.size);
     const x=T.align==='left'?m:w/2,first=h*(T.y||.45)-(box.lines.length-1)*box.size*.54;

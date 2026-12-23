@@ -51,7 +51,7 @@ export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starSha
   const pal=['#36e28a','#ff7146','#4ab6ff','#c993ff'],gold='#ffd84a';
   let w=0,h=0,r=1,ratio=1,mark=INK,listed=null,plan=[],ground=THEMES[0][0],pop=THEMES[0][1],title='';
   const sheet=document.createElement('canvas'),count=document.createElement('canvas');
-  let coverKey='',countKey='',clear=[0,0];
+  let coverKey='',countKey='',box={x:0,y:0,w:0,h:0};
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
   // Three layouts. `beat` runs from 1 to 0 after each hit and pushes the shape.
   const scenes=[
@@ -71,7 +71,7 @@ export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starSha
       }
     }
   ];
-  function size(z){({w,h,r,ratio,clear}=z);coverKey=countKey='';}
+  function size(z){({w,h,r,ratio,box}=z);coverKey=countKey='';}
   function dress(song){
     [ground,pop]=themeOf(song);title=song.title;coverKey=countKey='';
     const root=document.documentElement.style;
@@ -83,16 +83,20 @@ export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starSha
   }
   // Before the first beat the stage is simply the poster of the song.
   function paintCover(level,meta){
-    const c=canvasFor(sheet),m=Math.max(14,w*.035);
+    const c=canvasFor(sheet);
     c.fillStyle=ground;c.fillRect(0,0,w,h);
-    c.fillStyle=pop;c.beginPath();c.arc(w*.80,h*.70,Math.min(w*.42,h*.62),0,tau);c.fill();
+    c.fillStyle=pop;c.beginPath();c.arc(w*.80,h*.62,Math.min(w*.42,h*.62),0,tau);c.fill();
+    c.translate(box.x,box.y);coverText(c,level,meta,box.w,box.h);
+  }
+  function coverText(c,level,meta,w,h){
+    const m=Math.max(14,w*.035);
     c.fillStyle=c.strokeStyle=INK;c.textBaseline='alphabetic';c.textAlign='left';
     const small=Math.max(11,Math.min(20,h*.045));
     // A title of up to four characters stays on one line.
     const few=[...title].length,largest=Math.min(h*.56,w*.40,few<=4?(w-m*2)/few*.97:Infinity);
-    const box=fit(c,title,w-m*2,h*.62,largest);
-    setFont(c,box.size);
-    box.lines.forEach((line,i)=>heavy(c,line,m-box.size*.03,m+box.size*(.90+1.08*i),box.size));
+    const type=fit(c,title,w-m*2,h*.62,largest);
+    setFont(c,type.size);
+    type.lines.forEach((line,i)=>heavy(c,line,m-type.size*.03,m+type.size*(.90+1.08*i),type.size));
     c.fillRect(m,h-m-small*2.35,w-m*2,Math.max(2,h*.008));
     setFont(c,small);c.fillText(meta,m,h-m-small*.35);
     c.textAlign='right';c.fillText(level,w-m,h-m-small*.35);
@@ -108,10 +112,10 @@ export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starSha
     if(key!==countKey){
       countKey=key;
       const c=canvasFor(count),text=String(combo);
-      let s=h*.92;setFont(c,s);
+      let s=box.h*1.05;setFont(c,s);
       const wide=c.measureText(text).width;if(wide>w*.92)s*=w*.92/wide;
       setFont(c,s);c.textAlign='center';c.textBaseline='alphabetic';
-      c.fillStyle=hot?'#ffffff24':'#1111111c';c.fillText(text,w/2,h*.54+s*.36);
+      c.fillStyle=hot?'#ffffff24':'#1111111c';c.fillText(text,w/2,box.y+box.h*.52+s*.36);
     }
     const z=1+.035*beat;
     ctx.drawImage(count,w*(1-z)/2,h*(1-z)/2,w*z,h*z);
@@ -120,9 +124,8 @@ export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starSha
   function drawScene(scene,hot,combo,beat){
     if(calm.matches)beat=0;
     ctx.fillStyle=hot?INK:ground;ctx.fillRect(0,0,w,h);
-    // White type sits on black here, so the shape stays clear of the top and bottom rows.
-    ctx.save();
-    if(hot){ctx.beginPath();ctx.rect(0,clear[0],w,h-clear[0]-clear[1]);ctx.clip();}
+    // White type crosses the shape here, so the shape is a dark tint of the song's colour.
+    ctx.save();if(hot)ctx.globalAlpha=.42;
     ctx.fillStyle=hot?ground:pop;scenes[scene%scenes.length](ctx,beat);ctx.restore();
     drawCombo(combo,hot,beat);
   }

@@ -55,6 +55,7 @@ export function endRound(){
   stopSound();playText();
   const s=st.book.summary(),song=st.song;
   const mode=$('auto').checked?'自动演示':$('practice').checked?'练习模式':'';
+  document.body.classList.add('ended');views.stage.rest();
   views.results.show(s,st.notes,st.level,st.seed,song.kind==='mine'&&song.chartName);
   views.ranks.settle(rankEntry({boards:song.boards,local:song.kind==='mine',level:st.level,seed:st.seed,stars:$('starsOn').checked,mode,failed:s.failed}),s.score);
   adviseOffset();
@@ -111,7 +112,7 @@ export function reset(){
   st.playing=false;stopSound();
   Object.assign(st,{pre:true,done:false,position:-Math.max(.05,1.55-st.notes[0].t),ai:0,si:0,feedback:[],lastRead:'',
     paidUntil:-1,payout:'',played:[],errors:[]});
-  $('results').hidden=true;$('live').hidden=false;
+  $('results').hidden=true;$('live').hidden=false;document.body.classList.remove('ended');
   st.book=createScore(st.notes,st.level,$('practice').checked,st.plan);
   st.judge=createJudge(st.notes,e=>onNote(e,false),e=>onNote(e,true),credit);
   playText();repaint();

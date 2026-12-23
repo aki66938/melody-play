@@ -53,7 +53,7 @@ function keyOf(e){
 }
 export function setupControls(){
   buildPads();
-  const clearSwipes=starSwipes($('stage'),()=>st.playing&&!$('auto').checked,(side,e)=>{
+  const clearSwipes=starSwipes($('field'),()=>st.playing&&!$('auto').checked,(side,e)=>{
     const t=timeOf(e),g=st.judge;
     g.advance(t);
     if(!g.n?.star||st.book.state.failed)return;

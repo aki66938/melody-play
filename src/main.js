@@ -16,7 +16,7 @@ import {setupMenu} from './app/menu.js';
 import {setupTheme} from './app/theme.js';
 import {setupLibrary,openFirst} from './app/library.js';
 
-views.stage=setupStage($('stage'));
+views.stage=setupStage($('stage'),$('field'));
 views.results=resultPanel($,timeText);
 views.ranks=rankPanel($,{easy:'入门',normal:'标准',hard:'挑战'},EDITION.sdk);
 views.lab=setupStarLab($,(kind,k=0)=>{
@@ -24,7 +24,8 @@ views.lab=setupStarLab($,(kind,k=0)=>{
 });
 audio.onInterrupt=()=>{pause();hint('声音被系统中断，点「继续」接着打。',true);};
 setupControls();setupChartPanel();setupSoundPanel();setupMenu();setupTheme();setupLibrary();
-new ResizeObserver(()=>{views.stage.resize();repaint();}).observe($('stage'));
+const fitStage=new ResizeObserver(()=>{views.stage.resize();repaint();});
+fitStage.observe($('stage'));fitStage.observe($('field'));
 
 for(const id of ['auto','practice'])$(id).onchange=()=>{
   if($(id).checked)$(id==='auto'?'practice':'auto').checked=false;
