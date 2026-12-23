@@ -16,7 +16,7 @@ export function buildEdition(name,songs=readSongs(ROOT,name)){
   const {title,...rest}=config;
   const code=bundle(SRC,'main.js',{
     'edition.js':[["{id:'open',sdk:'',imports:true}",safe({id:name==='local'?'open':name,...rest})]],
-    'songs/catalog.js':[['SONGS=[]','SONGS='+safe(songs.map(({audio,chart,editions,order,note,...s})=>s))]]
+    'songs/catalog.js':[['SONGS=[]','SONGS='+safe(songs.map(({audio,chart,editions,order,note,origin,...s})=>s))]]
   });
   if(code.includes('</script'))throw Error('Script would close early');
   const host=rest.sdk?' '+new URL(rest.sdk).origin:'';

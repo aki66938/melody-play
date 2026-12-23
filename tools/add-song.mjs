@@ -15,11 +15,12 @@ const CC={'CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/','CC BY 
   'CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/',
   'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY-NC-SA 4.0':'https://creativecommons.org/licenses/by-nc-sa/4.0/'};
 const {values:v,positionals:[input]}=parseArgs({allowPositionals:true,options:Object.fromEntries(
-  ['id','title','artist','license','license-url','permission','source','changes','editions','order','from','to','bitrate','tag','shift'].map(k=>[k,{type:'string'}]).concat([['share-alike-ok',{type:'boolean'}]]))});
+  ['id','title','artist','license','license-url','permission','source','origin','changes','editions','order','from','to','bitrate','tag','shift'].map(k=>[k,{type:'string'}]).concat([['share-alike-ok',{type:'boolean'}]]))});
 const stop=text=>{console.error(text);process.exit(1);};
 if(!input||!fs.existsSync(input))stop('找不到音频文件。');
 for(const k of ['id','title','artist','license','source'])if(!v[k])stop('缺少 --'+k+'。署名和来源必须填。');
 if(!/^[a-z0-9-]+$/.test(v.id))stop('--id 只能用小写字母、数字和短横线。');
+if(!v.origin)stop('缺少 --origin。写明这首歌最早在哪里发表。为商业音游写的独占供曲不能收录，查不清首发出处的也不要加。');
 if(/ND/.test(v.license))stop('带 ND（禁止演绎）的许可不适合配谱，请先取得作者书面同意，再用 --license "作者授权"。');
 if(/SA/.test(v.license)&&!v['share-alike-ok'])stop('带 SA 的歌曲要求演绎作品用同样的许可。先和作者确认，再加 --share-alike-ok。');
 if(!CC[v.license]&&!v.permission)stop('不认识的许可。如果是作者单独同意的，用 --permission 写明在哪里、什么时候、同意了什么。');
@@ -41,7 +42,7 @@ try{
   const duration=+(mono.length/44100).toFixed(3),analysis=shiftChart(finishCharts(fromMono(quarterRate(mono),11025)),(Number(v.shift)||0)/1000);
   const chart=JSON.parse(JSON.stringify(packChart({title:v.title,duration,analysis,print:meter.finish()})));readChart(chart);
   const changes=[cut&&'剪辑'+(v.from?'，从 '+v.from+' 开始':'')+(v.to?'，到 '+v.to+' 结束':''),!copy&&'转为 MP3',v.changes].filter(Boolean).join('；');
-  const info={title:v.title,artist:v.artist,...(v.tag?{tag:v.tag}:{}),duration,license:{name:v.license,url:v['license-url']||CC[v.license]||''},source:v.source,
+  const info={title:v.title,artist:v.artist,...(v.tag?{tag:v.tag}:{}),duration,license:{name:v.license,url:v['license-url']||CC[v.license]||''},source:v.source,origin:v.origin,
     ...(changes?{changes}:{}),...(v.permission?{note:v.permission}:{}),editions,order:Number(v.order)||99,boards:{}};
   fs.writeFileSync(path.join(dir,'chart.json'),JSON.stringify(chart)+'\n');
   fs.writeFileSync(path.join(dir,'song.json'),JSON.stringify(info,null,2)+'\n');

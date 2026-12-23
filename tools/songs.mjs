@@ -10,6 +10,7 @@ export function readSongs(root,edition){
     if(!/^[a-z0-9-]+$/.test(id))fail('文件夹名只能用小写字母、数字和短横线');
     if(!info.title||!info.artist)fail('缺少歌名或作者');
     if(!info.license?.name||!info.source)fail('缺少许可或来源');
+    if(!info.origin)fail('缺少 origin（首发出处）。为商业音游写的独占供曲不能收录');
     if(!info.editions?.every(e=>['toy','open'].includes(e)))fail('editions 只能是 toy 或 open');
     if(edition!=='local'&&!info.editions.includes(edition))continue;
     const audio=fs.readdirSync(path.join(dir,id)).find(f=>f.startsWith('audio.')&&TYPES[path.extname(f)]);
