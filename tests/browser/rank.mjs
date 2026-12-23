@@ -4,7 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
-import {launch,testPage,wav} from './cdp.mjs';
+import {launch,testPage,wav,TMP} from './cdp.mjs';
 const MOCK="window.__calls=[];window.toy={submitScore:async x=>{__calls.push(x);},getMyRank:async()=>({ranked:true,rank:1286,score:1}),getRankList:async()=>[{rank:1,score:98760,nickname:'<b>测试玩家</b>'},{rank:2,score:90360,nickname:'第二名'}]};";
 (async()=>{
   const song=wav('导入.wav',{shift:.2}),shots=process.argv[2];
@@ -34,7 +34,10 @@ const MOCK="window.__calls=[];window.toy={submitScore:async x=>{__calls.push(x);
     const q=await b.page({w:390,h:844,dpr:2,mobile:true});
     // 页面内容由测试直接给出，不会访问这个网址。只有平台 SDK 真的从网上取。
     await q.cmd('Fetch.enable',{patterns:[{urlPattern:'https://rank-test.bilibilitoy.com/*'}]});
-    q.on.set('Fetch.requestPaused',[e=>q.cmd('Fetch.fulfillRequest',{requestId:e.requestId,responseCode:200,responseHeaders:[{name:'content-type',value:'text/html; charset=utf-8'}],body:fs.readFileSync(fileURLToPath(plain)).toString('base64')})]);
+    q.on.set('Fetch.requestPaused',[e=>{
+      const at=new URL(e.request.url).pathname,js=at.endsWith('.js'),file=js?path.join(TMP,at):fileURLToPath(plain);
+      q.cmd('Fetch.fulfillRequest',{requestId:e.requestId,responseCode:200,responseHeaders:[{name:'content-type',value:js?'text/javascript':'text/html; charset=utf-8'}],body:fs.readFileSync(file).toString('base64')});
+    }]);
     await q.goto('https://rank-test.bilibilitoy.com/');await q.ready();
     const real=await q.run(async()=>{document.getElementById('rankMain').click();const s=document.getElementById('rankState');for(let i=0;i<150&&s.textContent==='正在读取…';i++)await new Promise(r=>setTimeout(r,100));return {SDK已加载:typeof window.toy?.submitScore,列表:s.textContent};});
     console.log('真实 SDK（不在B站容器里）',JSON.stringify(real));assert.equal(real.SDK已加载,'function');

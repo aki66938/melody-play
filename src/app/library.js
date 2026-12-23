@@ -1,6 +1,6 @@
 // The song list: built-in songs, imported songs and chart files.
 import {EDITION} from '../edition.js';
-import {SONGS,DEMO,openBuiltin} from '../songs/catalog.js';
+import {SONGS,openBuiltin} from '../songs/catalog.js';
 import {decodeSong,chartSong} from '../songs/decode.js';
 import {listSongs,saveSong,songAudio,removeSong,songId,isLasting} from '../songs/store.js';
 import {packChart,readChart,shiftChart} from '../songs/chart-file.js';
@@ -39,7 +39,7 @@ async function busy(message,work){
   }finally{lock(false);}
 }
 export const openSong=id=>busy('正在读取歌曲…',async()=>{
-  if(id===DEMO.id||SONGS.some(s=>s.id===id)){
+  if(SONGS.some(s=>s.id===id)){
     const {song,clip,analysis}=await openBuiltin(id);
     put({...song,kind:'builtin',chartName:'固定谱'},clip,analysis);return;
   }
@@ -115,10 +115,14 @@ const restoreOwn=rec=>busy('正在恢复…',async()=>{
   await showList();
 });
 async function forget(rec,button){
-  // The second press confirms. A song in use falls back to the demo.
+  // The second press confirms. A song in use gives way to another one.
   if(!button.dataset.sure){button.dataset.sure='1';button.textContent='确定删除？';setTimeout(()=>{delete button.dataset.sure;button.textContent='删除';},3000);return;}
   await removeSong(rec.id);
-  if(st.song?.id===rec.id)await openSong(DEMO.id);
+  if(st.song?.id===rec.id){
+    const next=SONGS[0]||(await listSongs())[0];
+    if(!next){location.reload();return;}
+    await openSong(next.id);
+  }
   await showList();
 }
 function row(title,detail,current,buttons){
@@ -134,8 +138,9 @@ function row(title,detail,current,buttons){
 async function showList(){
   if(!$('songBox').open)return;
   const play=id=>['打这首',()=>{$('songBox').close();openSong(id);},true];
-  $('builtinList').replaceChildren(...[...SONGS,DEMO].map(s=>row(s.title,[s.artist,timeText(s.duration),s.license?.name||s.credit].filter(Boolean).join(' · '),st.song?.id===s.id,[play(s.id)])));
+  $('builtinList').replaceChildren(...SONGS.map(s=>row(s.title,[s.artist,timeText(s.duration),s.license?.name].filter(Boolean).join(' · '),st.song?.id===s.id,[play(s.id)])));
   const credited=SONGS.filter(s=>s.license);
+  $('builtinBox').hidden=!SONGS.length;
   $('credits').hidden=!credited.length;
   $('creditList').replaceChildren(...credited.map(s=>{
     const p=document.createElement('p');
@@ -170,9 +175,9 @@ export function setupLibrary(){
 }
 // Return to the last song when it is still here.
 export async function openFirst(){
-  const last=setting('last');
-  if(last&&last!==DEMO.id&&(SONGS.some(s=>s.id===last)||(await listSongs()).some(s=>s.id===last))){
-    await openSong(last);if(st.clip)return;
-  }
-  await openSong(DEMO.id);
+  const last=setting('last'),all=[...SONGS,...await listSongs()],first=all.find(s=>s.id===last)||all[0];
+  if(first)await openSong(first.id);
+  if(st.clip)return;
+  if(SONGS[0]&&first!==SONGS[0])await openSong(SONGS[0].id);
+  if(!st.clip&&!first){lock(false);$('title').textContent='还没有歌曲';$('meta').textContent='';hint('点右上角的「选歌」，导入一首自己的歌。');}
 }

@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {demo} from '../src/songs/demo-synth.js';
+import {demo} from './fixtures/demo-synth.js';
 import {createPrint,matchPrint,samplePrint} from '../src/songs/align.js';
 import {packChart,readChart,shiftChart} from '../src/songs/chart-file.js';
 
-const analysis=JSON.parse(readFileSync(new URL('../src/songs/charts/turning-point.json',import.meta.url),'utf8'));
+const analysis=JSON.parse(readFileSync(new URL('fixtures/turning-point.json',import.meta.url),'utf8'));
 const d=demo(),print=pcm=>{const m=createPrint(d.sr);m.add(pcm,0,pcm.length);return m.finish();};
 const own=print(d.pcm),packed=()=>JSON.parse(JSON.stringify(packChart({title:'测试',duration:analysis.duration,analysis,print:own})));
 

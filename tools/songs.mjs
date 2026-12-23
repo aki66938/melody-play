@@ -16,7 +16,7 @@ export function readSongs(root,edition){
     if(!audio)fail('缺少 audio 文件');
     all.push({id,...info,chart:JSON.parse(fs.readFileSync(path.join(dir,id,'chart.json'),'utf8')),audio:path.join(dir,id,audio)});
   }
-  const used=new Map([[1,'示例曲'],[2,'示例曲'],[3,'示例曲']]);
+  const used=new Map();
   for(const s of all)for(const b of Object.values(s.boards||{})){
     if(!Number.isInteger(b)||b<1||b>5||used.has(b))throw Error('songs/'+s.id+': 榜位 '+b+' 无效或已被'+(used.get(b)||'')+'占用，平台一共 5 个');
     used.set(b,s.title);
@@ -28,5 +28,5 @@ export function creditText(songs){
   return ['歌曲署名与许可','每首歌各按自己的许可使用，不适用本项目代码的许可。','',
     ...songs.flatMap(s=>['《'+s.title+'》 '+s.artist,'许可：'+s.license.name+(s.license.url?'  '+s.license.url:''),'来源：'+s.source,
       ...(s.changes?['改动：'+s.changes]:[]),...(s.note?['说明：'+s.note]:[]),'']),
-    '《折返点》 本项目的原创示例曲，由 src/songs/demo-synth.js 合成。',''].join('\n');
+    ''].join('\n');
 }

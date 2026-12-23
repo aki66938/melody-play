@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import {rankEntry,rankPanel} from '../src/view/ranking.js';
-import {DEMO} from '../src/songs/catalog.js';
-const ok={boards:DEMO.boards,local:false,level:'normal',seed:0,stars:true,mode:'',failed:false};
+const ok={boards:{easy:1,normal:2,hard:3},local:false,level:'normal',seed:0,stars:true,mode:'',failed:false};
 assert.deepEqual(['easy','normal','hard'].map(level=>rankEntry({...ok,level}).board),[1,2,3]);
 for(const change of [{local:true},{boards:undefined},{boards:{}},{seed:7},{stars:false},{mode:'练习模式'},{mode:'自动演示'},{failed:true}])assert.equal(rankEntry({...ok,...change}).board,0,JSON.stringify(change));
 // 导入的歌即使带着榜位，也不能上榜。

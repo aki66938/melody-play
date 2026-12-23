@@ -1,4 +1,4 @@
-// 原创测试曲《折返点》。十二小节，每小节十六格。lead 仅用于事后核对。
+// 原创测试曲《折返点》，只给自动测试用，不进入游戏。十二小节，每小节十六格。lead 仅用于事后核对。
 export function demo() {
   const sr = 22050, bpm = 120, step = 15 / bpm, tau = Math.PI * 2;
   const pcm = new Float32Array(Math.ceil((192 * step + 0.85) * sr));

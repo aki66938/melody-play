@@ -15,8 +15,7 @@ export function buildEdition(name,songs=readSongs(ROOT,name)){
   const {title,...rest}=config;
   const code=bundle(SRC,'main.js',{
     'edition.js':[["{id:'open',sdk:'',imports:true}",safe({id:name,...rest})]],
-    'songs/catalog.js':[['SONGS=[]','SONGS='+safe(songs.map(({audio,chart,editions,order,...s})=>s))],
-      ['DEMO_CHART=null','DEMO_CHART='+safe(JSON.parse(read('src/songs/charts/turning-point.json')))]]
+    'songs/catalog.js':[['SONGS=[]','SONGS='+safe(songs.map(({audio,chart,editions,order,...s})=>s))]]
   });
   if(code.includes('</script'))throw Error('Script would close early');
   const host=rest.sdk?' '+new URL(rest.sdk).origin:'';
@@ -41,6 +40,6 @@ function write(name){
   const pack=zip(files),target=path.join(ROOT,'dist',name==='toy'?'万曲召来-Toy.zip':'万曲召来-本地版.zip');
   fs.writeFileSync(target,pack);
   if(name==='toy'&&pack.length>50e6)throw Error('Toy 包超过 50 MB');
-  console.log(name.padEnd(5),page,Buffer.byteLength(html),'字节，歌曲',songs.length+1,'首，压缩包',pack.length,'字节');
+  console.log(name.padEnd(5),page,Buffer.byteLength(html),'字节，歌曲',songs.length,'首，压缩包',pack.length,'字节');
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))for(const name of ['toy','open'])write(name);

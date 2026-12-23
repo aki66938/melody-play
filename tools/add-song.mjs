@@ -46,5 +46,5 @@ try{
   fs.writeFileSync(path.join(dir,'chart.json'),JSON.stringify(chart)+'\n');
   fs.writeFileSync(path.join(dir,'song.json'),JSON.stringify(info,null,2)+'\n');
   console.log('已加入 songs/'+v.id+'：'+duration+' 秒，音频 '+(fs.statSync(target).size/1e6).toFixed(1)+' MB，音符 '+
-    Object.values(analysis.charts).map(c=>c.length).join(' / ')+'\n接着运行 npm run build，然后亲自打一遍。要上排行榜，在 song.json 的 boards 里填榜位（只剩 4 和 5）。');
+    Object.values(analysis.charts).map(c=>c.length).join(' / ')+'\n接着运行 npm run build，然后亲自打一遍。要上排行榜，在 song.json 的 boards 里填榜位（全部歌曲共用 1 到 5）。');
 }catch(e){fs.rmSync(dir,{recursive:true,force:true});stop('没有加入：'+e.message);}

@@ -1,6 +1,6 @@
 // The demo is synthesized in memory. The other three songs use local analysis caches.
 import assert from 'node:assert/strict';
-import {demo} from '../src/songs/demo-synth.js';
+import {demo} from './fixtures/demo-synth.js';
 import {fromMono} from '../src/analysis/arrange.js';
 import {designChart,finishCharts,layoutChart,chartActions} from '../src/chart/patterns.js';
 import {LEFT,RIGHT,keysFor,createJudge} from '../src/play/input.js';

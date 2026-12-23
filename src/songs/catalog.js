@@ -1,18 +1,9 @@
 // Songs that ship with the game. The build fills SONGS from songs/*/song.json.
-import {demo} from './demo-synth.js';
 import {decodeSong,mixDown} from './decode.js';
 import {matchPrint} from './align.js';
 import {readChart,shiftChart} from './chart-file.js';
 
 export const SONGS=[];
-export const DEMO_CHART=null;
-export const DEMO={id:'turning-point',title:'折返点',credit:'原创示例曲，由程序合成',duration:25.6,theme:0,boards:{easy:1,normal:2,hard:3}};
-
-function synthClip(){
-  const d=demo(),clip=new AudioBuffer({numberOfChannels:1,length:d.pcm.length,sampleRate:d.sr});
-  clip.copyToChannel(d.pcm,0);
-  return clip;
-}
 // Song files are small scripts, because a page opened by double-click may load
 // a script beside it but may not read any other file.
 function songFile(id){
@@ -25,7 +16,6 @@ function songFile(id){
   });
 }
 export async function openBuiltin(id){
-  if(id===DEMO.id)return {song:DEMO,clip:synthClip(),analysis:DEMO_CHART};
   const song=SONGS.find(s=>s.id===id);
   const file=await songFile(id),clip=await decodeSong(file.blob),chart=readChart(file.chart);
   // Browsers may trim an MP3 differently. The stored print puts the chart back in place.

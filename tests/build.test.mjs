@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import {buildEdition} from '../tools/build.mjs';
 import {zip} from '../tools/zip.mjs';
-import {demo} from '../src/songs/demo-synth.js';
+import {demo} from './fixtures/demo-synth.js';
 import {fromMono,quarterRate} from '../src/analysis/index.js';
 import {starChart} from '../src/chart/stars.js';
 import {chartActions} from '../src/chart/patterns.js';
@@ -33,7 +33,7 @@ test('The worker source gives the same notes as the modules',()=>{
   assert.deepEqual(plain(kit.fromMono(kit.quarterRate(full),11025)),plain(fromMono(quarterRate(full),11025)));
 });
 test('A perfect run of the demo scores 1,000,000',()=>{
-  const song=JSON.parse(fs.readFileSync(new URL('../src/songs/charts/turning-point.json',import.meta.url),'utf8'));
+  const song=JSON.parse(fs.readFileSync(new URL('fixtures/turning-point.json',import.meta.url),'utf8'));
   const notes=starChart(song.charts.normal,'normal',song.bpm),book=createScore(notes,'normal');
   const g=createJudge(notes,e=>book.finish(g.at-1,e),e=>book.head(g.at,e),e=>book.creditCarry(e));
   for(const a of chartActions(notes,keysFor)){if(a.up)g.up(a.key,a.t);else g.down(a.key,a.t);}

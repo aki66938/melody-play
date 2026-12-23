@@ -4,7 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {buildEdition} from '../../tools/build.mjs';
-import {demo} from '../../src/songs/demo-synth.js';
+import {demo} from '../fixtures/demo-synth.js';
+import {songScript} from '../../tools/songs.mjs';
+import {packChart} from '../../src/songs/chart-file.js';
+import {createPrint} from '../../src/songs/align.js';
 import {pathToFileURL} from 'node:url';
 const CHROME=process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe';
 // Only the test copy exposes the round. The bundle keeps one constant per module.
@@ -17,7 +20,17 @@ for(const k of ['notes','book','playing','done','clip','busy','lead','limit','le
 export const TMP=fs.mkdtempSync(path.join(os.tmpdir(),'melody-play-'));
 process.on('exit',()=>{try{fs.rmSync(TMP,{recursive:true,force:true});}catch{}});
 let made=0;
-export function testPage({edition='open',before='',songs=[],html=''}={}){
+let own=null;
+function testSong(){
+  if(own)return own;
+  const d=demo(),meter=createPrint(d.sr);meter.add(d.pcm,0,d.pcm.length);
+  const analysis=JSON.parse(fs.readFileSync(new URL('../fixtures/turning-point.json',import.meta.url),'utf8'));
+  own={id:'turning-point',title:'折返点',artist:'测试曲',duration:25.6,license:{name:'CC BY-NC-SA 4.0'},source:'测试',boards:{easy:1,normal:2,hard:3},audio:wav('turning-point.wav',{gain:1}),
+    chart:JSON.parse(JSON.stringify(packChart({title:'折返点',duration:analysis.duration,analysis,print:meter.finish()})))};
+  fs.mkdirSync(path.join(TMP,'songs'),{recursive:true});fs.writeFileSync(path.join(TMP,'songs/turning-point.js'),songScript(own));
+  return own;
+}
+export function testPage({edition='open',before='',songs=[testSong()],html=''}={}){
   html=html||buildEdition(edition,songs).html;
   html=html.replace('</body>',()=>EXPOSE+'</body>');
   if(before)html=html.replace('<script>',()=>'<script>'+before+'</script><script>');

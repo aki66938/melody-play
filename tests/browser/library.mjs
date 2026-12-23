@@ -7,7 +7,7 @@ import {launch,testPage,wav,TMP} from './cdp.mjs';
 import {readSongs,songScript} from '../../tools/songs.mjs';
 import {packChart} from '../../src/songs/chart-file.js';
 import {createPrint} from '../../src/songs/align.js';
-import {demo} from '../../src/songs/demo-synth.js';
+import {demo} from '../fixtures/demo-synth.js';
 
 const shots=process.argv[2],log=(name,v)=>console.log(name,JSON.stringify(v));
 const HOOK="const c=URL.createObjectURL;URL.createObjectURL=b=>{if(b.type==='application/json')window.__saved=b;return c.call(URL,b)};window.__workers=0;const W=window.Worker;window.Worker=function(...a){__workers++;return new W(...a)};";
@@ -74,7 +74,7 @@ try{
 
   // 内置曲：歌曲文件放在页面旁边，直接双击打开也要能读到，谱面按音频开头对齐。
   const d=demo(),meter=createPrint(d.sr);meter.add(d.pcm,0,d.pcm.length);
-  const analysis=JSON.parse(fs.readFileSync(new URL('../../src/songs/charts/turning-point.json',import.meta.url),'utf8'));
+  const analysis=JSON.parse(fs.readFileSync(new URL('../fixtures/turning-point.json',import.meta.url),'utf8'));
   const song={id:'test-song',title:'内置测试',artist:'测试作者',duration:25.6,license:{name:'CC BY 4.0',url:'https://creativecommons.org/licenses/by/4.0/'},source:'测试来源',boards:{normal:4},editions:['toy','open'],
     audio:late,chart:JSON.parse(JSON.stringify(packChart({title:'内置测试',duration:analysis.duration,analysis,print:meter.finish()})))};
   fs.mkdirSync(path.join(TMP,'songs'),{recursive:true});fs.writeFileSync(path.join(TMP,'songs/test-song.js'),songScript(song));

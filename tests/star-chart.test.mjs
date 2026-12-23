@@ -161,6 +161,6 @@ for(const type of ['tap','pair'])for(const l of LEFT)for(const r of RIGHT)for(co
   assert.deepEqual([s.counts[1],s.judged,s.score,s.starGood,s.links],[1,1,820000,1,0]);
   doubleChoices++;
 }
-check('固定·折返点',read('../src/songs/charts/turning-point.json'));
+check('固定·折返点',read('fixtures/turning-point.json'));
 assert.ok(rows.some(r=>r.single)&&rows.some(r=>r.double)&&rows.some(r=>r.chains));
 console.log(JSON.stringify({ok:true,seeds,chartsChecked,starRuns,brokenRuns,doubleChoices,rows}));
