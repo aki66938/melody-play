@@ -138,7 +138,7 @@ function row(title,detail,current,buttons){
 async function showList(){
   if(!$('songBox').open)return;
   const play=id=>['打这首',()=>{$('songBox').close();openSong(id);},true];
-  $('builtinList').replaceChildren(...SONGS.map(s=>row(s.title,[s.artist,timeText(s.duration),s.license?.name].filter(Boolean).join(' · '),st.song?.id===s.id,[play(s.id)])));
+  $('builtinList').replaceChildren(...SONGS.map(s=>row(s.title,[s.tag,timeText(s.duration),s.artist].filter(Boolean).join(' · '),st.song?.id===s.id,[play(s.id)])));
   const credited=SONGS.filter(s=>s.license);
   $('builtinBox').hidden=!SONGS.length;
   $('credits').hidden=!credited.length;

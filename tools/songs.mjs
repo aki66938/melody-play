@@ -11,9 +11,10 @@ export function readSongs(root,edition){
     if(!info.title||!info.artist)fail('缺少歌名或作者');
     if(!info.license?.name||!info.source)fail('缺少许可或来源');
     if(!info.editions?.every(e=>['toy','open'].includes(e)))fail('editions 只能是 toy 或 open');
-    if(!info.editions.includes(edition))continue;
+    if(edition!=='local'&&!info.editions.includes(edition))continue;
     const audio=fs.readdirSync(path.join(dir,id)).find(f=>f.startsWith('audio.')&&TYPES[path.extname(f)]);
-    if(!audio)fail('缺少 audio 文件');
+    // Songs whose audio may not be passed on are left out of the repository.
+    if(!audio){console.warn('跳过《'+info.title+'》：没有音频。请从 '+info.source+' 下载，存为 songs/'+id+'/audio.mp3');continue;}
     all.push({id,...info,chart:JSON.parse(fs.readFileSync(path.join(dir,id,'chart.json'),'utf8')),audio:path.join(dir,id,audio)});
   }
   const used=new Map();

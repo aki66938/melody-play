@@ -1,0 +1,18 @@
+{
+  "title": "Monkeys Spinning Monkeys",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "tag": "欢乐搞怪",
+  "duration": 125,
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
+  "changes": "转为 MP3",
+  "editions": [
+    "toy",
+    "open"
+  ],
+  "order": 4,
+  "boards": {}
+}

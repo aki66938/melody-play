@@ -277,12 +277,13 @@ dialog form button{font-size:23px;line-height:1.1;padding:3px 9px}dialog p{font-
 /* Song list, drag and drop. */
 #songBox{width:min(620px,94vw)}.songList{list-style:none;margin:6px 0 0;padding:0}
 .songList li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 6px;border-top:1px solid var(--border)}
+#builtinList{counter-reset:n}#builtinList li{counter-increment:n}#builtinList li::before{content:counter(n,decimal-leading-zero);flex:none;width:2ch;font-weight:800;font-size:18px;color:var(--main)}
 .songList li.current{background:#72f3da12;border-radius:8px}.songList li.current b{color:var(--main)}
 .songList li>div:first-child{min-width:0;flex:1}.songList b,.songList small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .songList li>div:last-child{display:flex;gap:4px;flex:none}.songList button{padding:7px 10px;font-size:13px;white-space:nowrap}
 #addMore{width:100%;margin-top:4px}#stopImport{font-size:12px;padding:0 4px}
 #dropCover{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:6px;text-align:center;background:#080c1ee0;border:3px dashed var(--main);pointer-events:none}#dropCover b{font-size:26px}
-@media(max-width:620px){.songList li{flex-wrap:wrap;gap:4px}.songList li>div:first-child{flex:1 0 100%}.songList li>div:last-child{margin-left:auto}.songList button{padding:6px 8px;font-size:12px}}
+@media(max-width:620px){.songList li{flex-wrap:wrap;gap:4px}.songList li>div:first-child{flex:1 0 100%}.songList li>div:last-child{margin-left:auto}.songList button{padding:6px 8px;font-size:12px}#builtinList li{flex-wrap:nowrap}#builtinList li>div:first-child{flex:1 1 0}}
 #credits{margin-top:8px;font-size:13px;color:var(--dim)}#credits summary{cursor:pointer}#creditList p{font-size:13px;overflow-wrap:anywhere}
 /* Left pads are letter keys, right pads are arrow keys. */
 .pad button>b{font:800 calc(var(--sz)*.44)/1 "Segoe UI",sans-serif}.pad path{fill:currentColor}

@@ -1,0 +1,17 @@
+{
+  "title": "12345",
+  "artist": "音楽：魔王魂（歌：Mary）",
+  "tag": "动漫风摇滚",
+  "duration": 239.543,
+  "license": {
+    "name": "魔王魂 利用规约",
+    "url": "https://maou.audio/rule/"
+  },
+  "source": "https://maou.audio/19_12345/",
+  "note": "2026-12-23 核对官网规约（https://maou.audio/rule/）：游戏可用，不需申请。不得把歌曲本身作为素材再分发，不得用 AI 改编或训练。",
+  "editions": [
+    "toy"
+  ],
+  "order": 3,
+  "boards": {}
+}

@@ -1,0 +1,17 @@
+{
+  "title": "シャイニングスター",
+  "artist": "音楽：魔王魂（歌：詩歩）",
+  "tag": "动漫风女声",
+  "duration": 276.793,
+  "license": {
+    "name": "魔王魂 利用规约",
+    "url": "https://maou.audio/rule/"
+  },
+  "source": "https://maou.audio/14_shining_star/",
+  "note": "2026-12-23 核对官网规约（https://maou.audio/rule/）：游戏可用，不需申请。不得把歌曲本身作为素材再分发，不得用 AI 改编或训练。",
+  "editions": [
+    "toy"
+  ],
+  "order": 1,
+  "boards": {}
+}

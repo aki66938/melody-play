@@ -1,0 +1,17 @@
+{
+  "title": "Burning Heart",
+  "artist": "音楽：魔王魂（歌：KEI）",
+  "tag": "动漫风人声",
+  "duration": 312.738,
+  "license": {
+    "name": "魔王魂 利用规约",
+    "url": "https://maou.audio/rule/"
+  },
+  "source": "https://maou.audio/08_burning_heart/",
+  "note": "2026-12-23 核对官网规约（https://maou.audio/rule/）：游戏可用，不需申请。不得把歌曲本身作为素材再分发，不得用 AI 改编或训练。",
+  "editions": [
+    "toy"
+  ],
+  "order": 2,
+  "boards": {}
+}
