@@ -1,0 +1,17 @@
+{
+  "name": "melody-play",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把任意一首歌变成八键音游。纯前端，没有依赖。",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "node": ">=22.2"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/all.mjs",
+    "add-song": "node tools/add-song.mjs"
+  }
+}

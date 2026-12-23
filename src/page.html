@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'<!-- SDK_HOST -->; worker-src blob:; img-src data:">
+<title><!-- TITLE --></title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 4v5h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 19V5a1 1 0 0 1 1-1h6l2 3h9v3M2 19l3-9h17l-3 9z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 10 24 12Q13 14 12 24Q11 14 0 12Q11 10 12 0"/></symbol>
+</defs></svg>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 43 42" aria-hidden="true"><path fill="#67f3d6" d="M1 30 13 8h8L9 30zM11 36 29 3h8L19 36z"/><path fill="#ffbc76" d="M33 15Q34 26 43 27Q34 28 33 39Q32 28 22 27Q32 26 33 15"/></svg><h1>旋律试打<small>RHYTHM PLAY</small></h1></div>
+    <div class="levels" role="group" aria-label="谱面难度">
+      <button data-level="easy" aria-label="入门" aria-pressed="false" title="入门 · 只打单键，切换后从头开始">入门<span></span></button>
+      <button data-level="normal" aria-label="标准" aria-pressed="true" title="标准 · 旋律与长按、双押，切换后从头开始">标准<span></span></button>
+      <button data-level="hard" aria-label="挑战" aria-pressed="false" title="挑战 · 加入点接长按、留键和异色双押，切换后从头开始">挑战<span></span></button>
+    </div>
+    <div class="patterns">
+      <div class="sources" role="group" aria-label="谱面模式">
+        <button id="fixed" aria-pressed="true" title="固定谱 · 每次都按相同顺序演奏">固定谱</button>
+        <button id="random" aria-pressed="false" title="按乐句重排键位与路线，保持原曲节奏">随机谱</button>
+      </div>
+      <div id="seedBox" hidden>
+        <label title="谱号 · 输入同一号码可重现该曲的对应随机谱">#<input type="text" inputmode="numeric" id="seed" aria-label="随机谱号" maxlength="5" autocomplete="off" spellcheck="false"></label>
+        <button id="reroll" aria-label="换一张随机谱" title="换一张随机谱，从头开始"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 5 12 11 12h4m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q1-3 3-3h4m-4-4 4 4-4 4"/></svg></button>
+      </div>
+    </div>
+    <div class="songs"><button id="library" class="text" title="内置曲和导入过的歌">曲库</button>
+      <button id="open"><svg><use href="#i-folder"/></svg>选歌</button><input type="file" id="song" accept="audio/*,.wav,.mp3,.flac,.m4a,.aac,.ogg,.opus,.json" multiple hidden>
+    </div>
+  </header>
+  <section id="live">
+    <div class="board">
+      <canvas id="stage" aria-label="箭头到达目标、外圈走满时按键"></canvas>
+      <div class="bar">
+        <div class="song"><b id="title">折返点</b><em id="origin" hidden title="谱面由这台设备分析歌曲得出，换设备或换音频文件可能不同。成绩只记在本机。">本机生成谱</em><span id="meta">正在分析音乐…</span></div>
+        <div class="status">
+          <div><small>连击</small><b id="combo">0</b></div>
+          <div class="mainScore"><small>得分</small><b id="score">0000000</b></div>
+        </div>
+      </div>
+      <div id="readout" hidden><strong id="rank"></strong><span id="accuracy"></span></div>
+      <div id="holdRail" hidden><b id="holdLabel"></b><div><i id="holdFill"></i></div><span id="holdTime"></span></div>
+      <div class="meterRow">
+        <div class="energy"><span>能量</span><div class="track"><i id="energy"></i></div></div>
+        <span id="mode"></span>
+        <div class="goal" title="当前得分 / 下一档所需得分"><span id="goalText">通关</span><b id="hits">0 / 0</b></div>
+      </div>
+      <div class="narrow"><span id="now">0:00</span><div class="track"><i id="chanceRange" hidden></i><div id="elapsed"></div></div><span id="duration">0:00</span></div>
+    </div>
+    <div class="deck">
+      <div id="left" class="pad" aria-label="左手 WASD"></div>
+      <div class="mid">
+        <b id="next">正在出谱</b><small id="guide">箭头重合时按键</small>
+        <div class="ctrl"><button id="back" title="从头开始" aria-label="从头开始"><svg><use href="#i-retry"/></svg></button><button id="play" class="primary" disabled>开始试打</button></div>
+      </div>
+      <div id="right" class="pad" aria-label="右手方向键"></div>
+    </div>
+  </section>
+  <section id="results" hidden aria-label="本轮结算">
+    <div class="resultTitle"><span><svg><use href="#i-star"/></svg> 本轮结算</span><strong id="songTitle"></strong><div class="which"><b id="resultMode"></b><small id="resultPattern"></small></div></div>
+    <div class="resultMain">
+      <div class="award">
+        <div class="rings" aria-hidden="true"></div>
+        <div id="stamp"></div>
+        <h2 id="rating" tabindex="-1"></h2>
+        <div id="totalScore"></div>
+        <div id="record"></div>
+        <div id="rankBox" hidden><span id="rankNote" role="status"></span><button id="rankOpen" class="text" hidden></button></div>
+        <div class="clearLine"><div><strong id="rate"></strong><span id="goodCount"></span></div><div class="resultTrack"><i id="goodBar"></i></div><p id="nextRank"></p></div>
+      </div>
+      <div class="stats">
+        <div class="statsHead"><strong>判定明细</strong><span id="resultLength"></span></div>
+        <div id="counts"></div>
+        <div class="summary"><span>最高连击<b id="highCombo"></b></span><span>偏早<b id="early"></b></span><span>偏晚<b id="late"></b></span></div>
+        <div id="starSummary" hidden></div>
+      </div>
+    </div>
+    <div id="scoreDetails"></div>
+    <div class="resultButtons">
+      <button id="toMenu">返回谱面</button><button id="syncFix" hidden></button><button id="another" hidden>换谱开打</button><button id="tryManual"></button>
+      <button id="retry" class="primary"><svg><use href="#i-retry"/></svg>再来一次</button>
+    </div>
+  </section>
+  <footer>
+    <div class="options">
+      <label><input id="auto" type="checkbox">自动演示</label>
+      <label><input id="practice" type="checkbox">练习模式</label>
+      <label><input id="sfx" type="checkbox" checked>打击音</label><button id="soundOpen" class="text">音色</button>
+      <label class="sync">谱面偏移<input type="range" id="offset" min="-250" max="250" value="0" step="5"><output id="delay">0 ms</output></label>
+    </div>
+    <div class="helps"><button id="rankMain" class="text" hidden>排行榜</button><button id="starOpen" class="text"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 7 1-5 5 .9 7-5.9-3.1-6 3.1 1-7-5-5 7-1z"/></svg>星键试按</button>
+    <button id="rulesOpen" class="text"><svg><use href="#i-info"/></svg>玩法与计分</button></div>
+  </footer>
+  <div id="notice" role="status">选一首歌，马上变成音游。音频只留在本机。</div><button id="stopImport" class="text" hidden>停止导入</button>
+<div id="dropCover" hidden><b>松手导入</b><span>可以同时放多首歌和谱面文件</span></div>
+</main>
+<dialog id="songBox" aria-labelledby="songBoxTitle">
+  <form method="dialog"><h2 id="songBoxTitle">曲库</h2><button aria-label="关闭曲库">×</button></form>
+  <h3>内置曲</h3><ul id="builtinList" class="songList"></ul>
+  <details id="credits" hidden><summary>歌曲署名与许可</summary><div id="creditList"></div></details>
+  <h3 id="mineTitle">我的歌</h3><ul id="mineList" class="songList"></ul>
+  <p id="mineNote"></p>
+  <button id="addMore">导入歌曲或谱面</button>
+</dialog>
+<dialog id="starLab" aria-labelledby="labTitle">
+  <form method="dialog"><h2 id="labTitle">星键试按</h2><button aria-label="关闭试按">×</button></form>
+  <div class="labModes" role="group" aria-label="选择星形操作">
+    <button data-kind="single">单星</button><button data-kind="link">连星</button><button data-kind="double">双星</button>
+  </div>
+  <div id="labLane">
+    <div id="labStars" aria-hidden="true"></div>
+    <div id="labResult" role="status"></div>
+  </div>
+  <div id="labKeys" aria-label="试按键盘"></div>
+  <p id="labExplain"></p>
+  <p class="labHint">试按区不用跟音乐。也可以在星星上滑动，双星用两指在左右半区各滑一下。</p>
+  <label class="labMode"><input type="checkbox" id="starsOn" checked>标准、挑战启用星键 <small>切换后从头开始</small></label>
+</dialog>
+<dialog id="soundBox" aria-labelledby="soundTitle">
+  <form method="dialog"><h2 id="soundTitle">打击音色</h2><button aria-label="关闭音色">×</button></form>
+  <div class="labModes kits" role="group" aria-label="选择打击音色">
+    <button data-kit="groove">沙铃律动</button><button data-kit="band">沙铃合奏</button><button data-kit="shaker">纯沙铃</button><button data-kit="wood">木质</button><button data-kit="classic">原版</button>
+  </div>
+  <label class="loudness">相对歌曲<input id="loud" type="range" min="0" max="150" step="5" value="95"><output id="loudText">95%</output></label>
+  <p>律动以沙铃为主，合奏给四个方向各配一种乐器。除原版外，音量按歌曲当前段落的比例自动变化，95% 就是和歌曲几乎一样响。点一下就能试听，也可以按八个键试打。</p>
+</dialog>
+<dialog id="rankDialog" aria-labelledby="rankTitle">
+  <form method="dialog"><h2 id="rankTitle">排行榜</h2><button aria-label="关闭排行榜">×</button></form>
+  <p id="rankState" role="status"></p><ol id="rankList"></ol>
+</dialog>
+<dialog id="rules" aria-labelledby="helpTitle">
+  <form method="dialog"><h2 id="helpTitle">玩法与计分</h2><button aria-label="关闭规则">×</button></form>
+  <p id="inventory"></p>
+  <p>箭头指哪就按哪。WASD 和方向键（↑←↓→）是同样的四个方向。一个箭头按任一侧，两个箭头左右手同时按。长按头尾各判一次，尾圈重合时松开原键。双押合计一次，按偏差较大的一侧判定。</p>
+  <p id="starHelp" hidden>☆ 单星轻点任一键。连星每颗点一次，建议 D、← 交替。双星左右各点一键，间隔不超过 76 毫秒，不必同时按住。触屏可在画面短滑，双星要在左右半区各滑一次。整串都达到 GREAT 以上，得到一份技巧分。</p>
+  <div id="advancedHelp" hidden>
+    <p><b>异向双押</b>　两个箭头方向不同。左边的用左手 WASD，右边的用右手方向键。例如 ↑ 和 → 按 W 和 →。</p>
+    <p><b>点接长按</b>　先短按，第二拍按住同一方向，尾圈重合时松手。</p>
+    <p><b>留键</b>　按出 GREAT 以上后可继续按住，用另一手打后续单键。金条走满得到一份技巧分，提前松手按时长给一部分，不会断连。</p>
+  </div>
+  <p id="patternHelp"></p>
+  <div id="pointTable"></div>
+  <p>每首歌满分都是 1,000,000。判定分 85 万，按上表的百分比计算。最高连击占 10 万，GREAT 以上才续连。技巧分 5 万，由完整的连星和留键平分。</p>
+  <p id="currentGoal"></p>
+  <h3>评级</h3>
+  <div id="thresholds"></div>
+  <p>达到 C 就算通关，没到为 D。能量耗尽会提前结束，记为 F。</p>
+  <h3>高潮段</h3>
+  <p id="chanceHelp"></p>
+  <p>练习模式可以打到曲终。练习与自动演示不保存纪录。切换模式或难度会重置本轮。正偏移让音符晚到。</p>
+  <small>本版自定判定窗口、能量变化、长按计时与高潮段位置。关闭规则后可按空格继续。</small>
+</dialog>
+<script>/* GAME */</script>
+</body>
+</html>

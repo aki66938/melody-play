@@ -1,0 +1,12 @@
+{
+  "toy": {
+    "title": "旋律试打 · 四向八键",
+    "sdk": "https://s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js",
+    "imports": true
+  },
+  "open": {
+    "title": "旋律试打 · 四向八键",
+    "sdk": "",
+    "imports": true
+  }
+}
