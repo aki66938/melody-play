@@ -4,7 +4,7 @@ import {makeLook,rand} from './look-kit.js';
 const INK='#111111';
 export function mangaLook(brush){
   return makeLook(brush,{
-    pal:['#2fd67f','#ff6a3d','#3fa9ff','#bd86ff'],gold:'#ffd400',ink:INK,light:true,path:'#111111a0',corner:0,
+    pal:['#bd86ff','#3fa9ff','#ff6a3d','#2fd67f'],gold:'#ffd400',ink:INK,light:true,path:'#111111a0',corner:0,
     title:{align:'center',fill:INK,edge:'#fff',tilt:-.045},
     scenery(c,{w,h},hot){
       const paper=hot?INK:'#ffffff',mark=hot?'#ffffff':INK;

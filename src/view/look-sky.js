@@ -3,7 +3,7 @@ import {makeLook,rand} from './look-kit.js';
 
 export function skyLook(brush){
   return makeLook(brush,{
-    pal:['#3fe08f','#ff7d4d','#5cc4ff','#cf9bff'],gold:'#ffd83d',ink:'#0f2f66',light:true,path:'#ffffffd0',
+    pal:['#cf9bff','#5cc4ff','#ff7d4d','#3fe08f'],gold:'#ffd83d',ink:'#0f2f66',light:true,path:'#ffffffd0',
     title:{align:'left',fill:'#ffffff',edge:'#1766c4',y:.40},
     scenery(c,{w,h},hot){
       const sea=h*.86;let g=c.createLinearGradient(0,0,0,sea);

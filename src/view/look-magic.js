@@ -24,7 +24,7 @@ function twinkle(c,col){
 }
 export function magicLook(brush){
   return makeLook(brush,{
-    pal:['#5ff0b8','#ff8f6b','#6cbcff','#d39bff'],gold:GOLD,ink:'#170f42',glow:true,path:'#e8dcff70',
+    pal:['#d39bff','#6cbcff','#ff8f6b','#5ff0b8'],gold:GOLD,ink:'#170f42',glow:true,path:'#e8dcff70',
     title:{align:'center',fill:'#fff8e0',glow:'#b98cff',small:'#fff0c0'},
     scenery(c,{w,h},hot){
       const g=c.createLinearGradient(0,0,0,h);

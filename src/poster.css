@@ -1,6 +1,6 @@
 /* Poster skin: black page, one sheet of flat colour, heavy type, square corners.
    --main and --hot come from the song, see view/poster.js. */
-:root{--main:#ff5f3f;--hot:#ffe04a;--bg:#111;--panel:#1c1c1c;--border:#3a3a3a;--ink:#fff;--dim:#b9b9b9;--c0:#36e28a;--c1:#ff7146;--c2:#4ab6ff;--c3:#c993ff;--plate:var(--main);--black:"Arial Black","Segoe UI Black","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+:root{--main:#ff5f3f;--hot:#ffe04a;--bg:#111;--panel:#1c1c1c;--border:#3a3a3a;--ink:#fff;--dim:#b9b9b9;--c0:#c993ff;--c1:#4ab6ff;--c2:#ff7146;--c3:#36e28a;--plate:var(--main);--black:"Arial Black","Segoe UI Black","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 body{background:#111}
 button,.board,#results,dialog,.levels,.levels button,.sources,.sources button,#seedBox label,.labModes,.labModes button,#labLane,#labKeys button,#pointTable,#thresholds,#scoreDetails,#starSummary,#advancedHelp,.songList li.current,#origin,.track,.track i,.track div,.resultTrack,.resultTrack i,.countItem div,.countItem i,#holdRail div,#holdRail i,#chanceRange,#guide.roll span,#play span{border-radius:0}
 button{background:#262626;border:0;font-weight:700}

@@ -57,7 +57,7 @@ export function resultPanel($,timeText){
     $('starSummary').hidden=!stars;
     $('starSummary').textContent=stars?'星键命中　'+s.starGood+'/'+stars+
       (chains?'　·　完整连星　'+s.links+'/'+chains:''):'';
-    $('resultPattern').textContent=(seed?'随机谱 #'+String(seed).padStart(5,'0'):local||'固定谱')+(stars?' · ☆':'');
+    $('resultPattern').textContent=(seed?'随机谱 #'+String(seed).padStart(5,'0'):local||'固定谱')+(stars?' · ✦':'');
     $('another').hidden=!seed;
     $('retry').lastChild && ($('retry').lastChild.textContent=seed?'重打本谱':'再来一次');
     $('songTitle').textContent=$('title').textContent;

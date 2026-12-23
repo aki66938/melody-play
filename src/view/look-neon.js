@@ -4,7 +4,7 @@ import {makeLook,rand} from './look-kit.js';
 const PINK='#ff4fa3',CYAN='#35e6ff',VIOLET='#9b6bff';
 export function neonLook(brush){
   return makeLook(brush,{
-    pal:['#4dffb0','#ff7a5c','#45b8ff','#c78bff'],gold:'#ffe066',ink:'#0d0a26',glow:true,path:'#cfd8ff66',
+    pal:['#c78bff','#45b8ff','#ff7a5c','#4dffb0'],gold:'#ffe066',ink:'#0d0a26',glow:true,path:'#cfd8ff66',
     title:{align:'center',fill:'#ffffff',glow:PINK},
     scenery(c,{w,h,ratio},hot){
       let g=c.createLinearGradient(0,0,0,h);

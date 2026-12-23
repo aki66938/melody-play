@@ -44,7 +44,7 @@ export function setupStarLab($,sound){
     clearTimeout(timeout);clearSwipe();judge=null;step=0;kind=next;
     for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.kind===kind));
     lane.dataset.kind=kind;
-    $('labStars').innerHTML='<i>★</i>'.repeat(kind==='link'?3:kind==='double'?2:1);
+    $('labStars').innerHTML='<i>✦</i>'.repeat(kind==='link'?3:kind==='double'?2:1);
     const [short,detail]={
       single:['轻点 D 或 ←','任意一键，或在星星上滑一下。'],
       link:['依次试试 D　←　D','每颗星按一下，按住不会连发。'],

@@ -11,7 +11,7 @@ function flower(c,x,y,s,turn,col,heart){
 }
 export function sakuraLook(brush){
   return makeLook(brush,{
-    pal:['#4fe0a0','#ff8a5c','#6cc0ff','#d79bff'],gold:'#ffd35c',ink:'#4b1d48',light:true,path:'#8a3f7a99',
+    pal:['#d79bff','#6cc0ff','#ff8a5c','#4fe0a0'],gold:'#ffd35c',ink:'#4b1d48',light:true,path:'#8a3f7a99',
     title:{align:'center',fill:'#7a2560',edge:'#fff'},
     scenery(c,{w,h},hot){
       let g=c.createLinearGradient(0,0,0,h);

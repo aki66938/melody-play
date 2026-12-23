@@ -48,7 +48,7 @@ export function fit(c,text,width,height,largest){
   }
 }
 export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starShape,linkStroke,clamp}){
-  const pal=['#36e28a','#ff7146','#4ab6ff','#c993ff'],gold='#ffd84a';
+  const pal=['#c993ff','#4ab6ff','#ff7146','#36e28a'],gold='#ffd84a';
   let w=0,h=0,r=1,ratio=1,mark=INK,listed=null,plan=[],ground=THEMES[0][0],pop=THEMES[0][1],title='';
   const sheet=document.createElement('canvas'),count=document.createElement('canvas');
   let coverKey='',countKey='',box={x:0,y:0,w:0,h:0};

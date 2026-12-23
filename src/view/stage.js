@@ -144,11 +144,11 @@ export function setupStage(canvas,field) {
     }
   }
   function starShape(x,y,size,fill,stroke){
-    ctx.beginPath();
-    for(let j=0;j<10;j++){
-      const a=j*Math.PI/5-Math.PI/2,d=j%2?size*.48:size;
-      ctx[j?'lineTo':'moveTo'](x+d*Math.cos(a),y+d*Math.sin(a));
-    }
+    // A four-point sparkle, the same shape as in the logo.
+    const d=size*1.16,c=size*.21;
+    ctx.beginPath();ctx.moveTo(x,y-d);
+    ctx.quadraticCurveTo(x+c,y-c,x+d,y);ctx.quadraticCurveTo(x+c,y+c,x,y+d);
+    ctx.quadraticCurveTo(x-c,y+c,x-d,y);ctx.quadraticCurveTo(x-c,y-c,x,y-d);
     ctx.closePath();
     ctx.fillStyle=fill;ctx.fill();
     ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1.25,size*.124);ctx.stroke();
