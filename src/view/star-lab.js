@@ -46,9 +46,9 @@ export function setupStarLab($,sound){
     lane.dataset.kind=kind;
     $('labStars').innerHTML='<i>★</i>'.repeat(kind==='link'?3:kind==='double'?2:1);
     const [short,detail]={
-      single:['轻点 D 或 ←','单星像拨一下摇杆。左右手都可以，八个键任选一个。'],
-      link:['依次试试 D　←　D','每颗星都要新按一下。可左右交替，也可以用 A、S、D 顺着一排键逐颗点。按住不会连发。'],
-      double:['两手一起点 D + ←','左手 WASD 任选一键，右手方向键 任选一键。两次按下相隔最多 76 毫秒，松手先后不限。']
+      single:['轻点 D 或 ←','任意一键，或在星星上滑一下。'],
+      link:['依次试试 D　←　D','每颗星按一下，按住不会连发。'],
+      double:['两手一起点 D + ←','左右手各一键，同时按。']
     }[kind];
     $('labExplain').textContent=detail;show(short,0);
   }

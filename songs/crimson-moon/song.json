@@ -1,0 +1,18 @@
+{
+  "title": "Crimson Moon",
+  "artist": "PeriTune",
+  "tag": "和风战斗",
+  "duration": 185.48,
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source": "https://peritune.com/blog/2023/12/07/crimson_moon/",
+  "changes": "转为 MP3",
+  "editions": [
+    "toy",
+    "open"
+  ],
+  "order": 7,
+  "boards": {}
+}

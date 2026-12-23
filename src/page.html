@@ -90,7 +90,7 @@
   <form method="dialog"><h2 id="songBoxTitle">选歌</h2><button aria-label="关闭选歌">×</button></form>
   <button id="addMore" class="primary">导入歌曲或谱面</button>
   <div id="builtinBox"><h3>主推曲目</h3><ul id="builtinList" class="songList"></ul></div>
-  <details id="credits" hidden><summary>歌曲署名与许可</summary><div id="creditList"></div></details>
+  <details id="credits" hidden><summary>歌曲署名</summary><div id="creditList"></div></details>
   <h3 id="mineTitle">我的歌</h3><ul id="mineList" class="songList"></ul>
   <p id="mineNote"></p>
 </dialog>
@@ -132,12 +132,12 @@
 <dialog id="settings" aria-labelledby="settingsTitle">
   <form method="dialog"><h2 id="settingsTitle">设置</h2><button aria-label="关闭设置">×</button></form>
   <h3>主题</h3>
-  <div class="themes" role="group" aria-label="画面主题"><button data-look="poster"><i></i><span>海报</span></button><button data-look="neon"><i></i><span>霓虹</span></button></div>
+  <div class="themes" role="group" aria-label="画面主题"><button data-look="poster"><i></i><span>海报</span></button><button data-look="neon"><i></i><span>霓虹</span></button><button data-look="sakura"><i></i><span>樱</span></button><button data-look="sky"><i></i><span>夏空</span></button><button data-look="magic"><i></i><span>星夜</span></button><button data-look="manga"><i></i><span>漫画</span></button></div>
   <h3>玩法</h3>
-  <label class="set"><span>自动演示<small>看电脑打一遍，不计成绩</small></span><input id="auto" type="checkbox"></label>
-  <label class="set"><span>练习模式<small>能量耗尽也能打完，不计成绩</small></span><input id="practice" type="checkbox"></label>
-  <label class="set"><span>按键提示<small>在开始按钮上方显示下一个该按的键</small></span><input id="hints" type="checkbox"></label>
-  <label class="set"><span>星键<small>标准和挑战难度里出现，切换后从头开始</small></span><input type="checkbox" id="starsOn" checked></label>
+  <label class="set" title="看电脑打一遍，不计成绩"><span>自动演示</span><input id="auto" type="checkbox"></label>
+  <label class="set" title="能量耗尽也能打完，不计成绩"><span>练习模式</span><input id="practice" type="checkbox"></label>
+  <label class="set" title="显示下一个该按的键"><span>按键提示</span><input id="hints" type="checkbox"></label>
+  <label class="set" title="标准和挑战难度里出现，切换后从头开始"><span>星键</span><input type="checkbox" id="starsOn" checked></label>
   <h3>谱面</h3>
   <div class="patterns">
     <div class="sources" role="group" aria-label="谱面模式">
@@ -149,11 +149,10 @@
       <button id="reroll" aria-label="换一张随机谱" title="换一张随机谱，从头开始"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 5 12 11 12h4m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q1-3 3-3h4m-4-4 4 4-4 4"/></svg></button>
     </div>
   </div>
-  <p id="patternHelp" class="fine"></p>
   <h3>声音</h3>
   <label class="set"><span>打击音</span><input id="sfx" type="checkbox" checked></label>
   <div class="set"><span>打击音色和音量</span><button id="soundOpen">更换</button></div>
-  <label class="set sync"><span>声音校准<small>总觉得按晚了就往右调</small></span><input type="range" id="offset" min="-250" max="250" value="0" step="5"><output id="delay">0 ms</output></label>
+  <label class="set sync" title="总觉得按晚了就往右调"><span>声音校准</span><input type="range" id="offset" min="-250" max="250" value="0" step="5"><output id="delay">0 ms</output></label>
 </dialog>
 <dialog id="starLab" aria-labelledby="labTitle">
   <form method="dialog"><h2 id="labTitle">星键试按</h2><button aria-label="关闭试按">×</button></form>
@@ -166,7 +165,6 @@
   </div>
   <div id="labKeys" aria-label="试按键盘"></div>
   <p id="labExplain"></p>
-  <p class="labHint">试按区不用跟音乐。也可以在星星上滑动，双星用两指在左右半区各滑一下。</p>
 </dialog>
 <dialog id="soundBox" aria-labelledby="soundTitle">
   <form method="dialog"><h2 id="soundTitle">打击音色</h2><button aria-label="关闭音色">×</button></form>
@@ -174,7 +172,6 @@
     <button data-kit="groove">沙铃律动</button><button data-kit="band">沙铃合奏</button><button data-kit="shaker">纯沙铃</button><button data-kit="wood">木质</button><button data-kit="classic">原版</button>
   </div>
   <label class="loudness">相对歌曲<input id="loud" type="range" min="0" max="150" step="5" value="95"><output id="loudText">95%</output></label>
-  <p>律动以沙铃为主，合奏给四个方向各配一种乐器。除原版外，音量按歌曲当前段落的比例自动变化，95% 就是和歌曲几乎一样响。点一下就能试听，也可以按八个键试打。</p>
 </dialog>
 <dialog id="rankDialog" aria-labelledby="rankTitle">
   <form method="dialog"><h2 id="rankTitle">排行榜</h2><button aria-label="关闭排行榜">×</button></form>

@@ -1,0 +1,18 @@
+{
+  "title": "SUMMER TRIANGLE",
+  "artist": "しゃろう",
+  "tag": "夏日电子",
+  "duration": 128.287,
+  "license": {
+    "name": "OpenTracks 音源利用ライセンス",
+    "url": "https://opentracks.com/help/articles/license/"
+  },
+  "source": "https://opentracks.com/bgm/detail/12983",
+  "changes": "转为 MP3",
+  "note": "2026-12-23 核对：音乐游戏可用，需写歌名和作曲者，不得提取音频另作他用。",
+  "editions": [
+    "toy"
+  ],
+  "order": 5,
+  "boards": {}
+}

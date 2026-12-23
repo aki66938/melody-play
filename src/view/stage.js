@@ -2,9 +2,14 @@ import {LEFT,RIGHT} from '../play/input.js';
 import {HIT_NAMES,HIT_COLORS} from '../play/score.js';
 import {posterLook} from './look-poster.js';
 import {neonLook} from './look-neon.js';
+import {sakuraLook} from './look-sakura.js';
+import {skyLook} from './look-sky.js';
+import {magicLook} from './look-magic.js';
+import {mangaLook} from './look-manga.js';
 
 // Positions, timing and shapes live here. A look only decides colours, surfaces and effects.
-const LOOKS={poster:posterLook,neon:neonLook};
+const LOOKS={poster:posterLook,neon:neonLook,sakura:sakuraLook,sky:skyLook,magic:magicLook,manga:mangaLook};
+export const LOOK_NAMES=Object.keys(LOOKS);
 
 export function setupStage(canvas) {
   const ctx=canvas.getContext('2d'),main=ctx;
@@ -270,7 +275,7 @@ export function setupStage(canvas) {
         icon(n.k,tx,ty,r*.36,'#fff');
       }
     }else{
-      look.trail(tracer,o,head,tail,col);
+      look.trail(tracer,o,head,tail,col,path);
     }
     if(n.star)starMark(n,u,v,true,null);
     else if(pair)twin(n,u,v,true);

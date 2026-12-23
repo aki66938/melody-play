@@ -16,12 +16,12 @@ export function buildEdition(name,songs=readSongs(ROOT,name)){
   const {title,...rest}=config;
   const code=bundle(SRC,'main.js',{
     'edition.js':[["{id:'open',sdk:'',imports:true}",safe({id:name==='local'?'open':name,...rest})]],
-    'songs/catalog.js':[['SONGS=[]','SONGS='+safe(songs.map(({audio,chart,editions,order,...s})=>s))]]
+    'songs/catalog.js':[['SONGS=[]','SONGS='+safe(songs.map(({audio,chart,editions,order,note,...s})=>s))]]
   });
   if(code.includes('</script'))throw Error('Script would close early');
   const host=rest.sdk?' '+new URL(rest.sdk).origin:'';
   let html=read('src/page.html');
-  for(const [slot,text] of [['<!-- TITLE -->',title],['<!-- SDK_HOST -->',host],['/* STYLE */',read('src/game.css')+read('src/layout.css')],['/* POSTER */',read('src/poster.css')],['/* GAME */','\n'+code+'\n']]){
+  for(const [slot,text] of [['<!-- TITLE -->',title],['<!-- SDK_HOST -->',host],['/* STYLE */',read('src/game.css')+read('src/layout.css')+read('src/themes.css')],['/* POSTER */',read('src/poster.css')],['/* GAME */','\n'+code+'\n']]){
     if(html.split(slot).length!==2)throw Error('Missing slot '+slot);
     html=html.replace(slot,()=>text);
   }

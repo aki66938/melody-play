@@ -196,7 +196,16 @@ export function posterLook({ctx,circle,line,arrow,icon,word,trace,stroke,starSha
     runLine(a,b,col){line(a.x,a.y,b.x,b.y,5,INK);line(a.x,a.y,b.x,b.y,2.2,col);},
     holdBack(tracer,o,head,tail){tracer(o,head,tail,.66*r,INK);},
     holdEnd(x,y){circle(x,y,r*.72,INK);circle(x,y,r*.58,'#fff',2);},
-    trail(tracer,o,head,tail,col){tracer(o,head,tail,r*.34,mark);tracer(o,head,tail,r*.16,col);}
+    // Cut-paper blocks that shrink as they fall behind.
+    trail(tracer,o,head,tail,col,path){
+      const end=Math.min(head+.36,o.travel*1.12),gap=.045;
+      for(let i=Math.floor(end/gap);i*gap>head;i--){
+        const u=(i*gap-head)/.36,[x,y]=path(o,i*gap),s=r*(1.02-.80*u);
+        ctx.save();ctx.translate(x,y);ctx.rotate(.5*(i%2?1:-1)+i*.3);
+        ctx.fillStyle=mark;ctx.fillRect(-s*.62,-s*.62,s*1.24,s*1.24);
+        ctx.fillStyle=i%2?'#fff':col;ctx.fillRect(-s*.42,-s*.42,s*.84,s*.84);ctx.restore();
+      }
+    }
   };
 }
 // Change the layout at the start of a phrase, at most every eight seconds.

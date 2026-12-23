@@ -1,0 +1,18 @@
+{
+  "title": "MARENOL",
+  "artist": "LeaF",
+  "tag": "暗黑电子",
+  "duration": 149.149,
+  "license": {
+    "name": "LeaF 楽曲利用規約",
+    "url": "http://leafbms.web.fc2.com/profile.html"
+  },
+  "source": "http://leafbms.web.fc2.com/profile.html",
+  "changes": "转为 MP3",
+  "note": "2026-12-23 核对：官方下载文件夹里的歌可用于免费游戏，写上 LeaF 的名字更好，不得冒充自作；标有 not use in game 的子文件夹除外，本曲不在其中。",
+  "editions": [
+    "toy"
+  ],
+  "order": 9,
+  "boards": {}
+}

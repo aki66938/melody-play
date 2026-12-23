@@ -12,9 +12,9 @@ const NOTE_KINDS=[['单按',n=>n.type==='tap'&&!n.carryUntil&&!n.star],['长按'
   ['同向双押',n=>n.type==='pair'&&n.other==null],['异向双押',n=>n.other!=null],['留键',n=>n.carryUntil],
   ['单星',n=>n.star==='single'],['连星',n=>n.star==='link'],['双星',n=>n.star==='double']];
 const FIXED={
-  '固定谱':['固定谱 · 每次都按相同顺序演奏','固定谱保留每个落点、方向和键位。切换到随机谱可以按乐句重排，短连打仍可左右交替。'],
-  '本机生成谱':['本机生成谱 · 已保存在这台设备上','这张谱由这台设备分析歌曲得出。换设备、换音频文件，谱面可能不同，所以成绩只记在本机。想和朋友打同一张谱，可以在「曲库」里导出谱面文件发给对方。'],
-  '共享谱':['共享谱 · 来自别人导出的谱面文件','这张谱来自导入的谱面文件，已对齐到你的音频。成绩只记在本机。']
+  '固定谱':['固定谱 · 每次都按相同顺序演奏',''],
+  '本机生成谱':['本机生成谱 · 已保存在这台设备上','谱面由这台设备分析得出，成绩只记在本机。'],
+  '共享谱':['共享谱 · 来自别人导出的谱面文件','来自导入的谱面文件，成绩只记在本机。']
 };
 function describe(){
   const {notes,seed,analysis,song}=st,[tip,about]=FIXED[song.chartName];
@@ -25,7 +25,6 @@ function describe(){
   $('origin').hidden=song.kind!=='mine';$('origin').textContent=song.chartName;$('origin').title=about;
   $('fixed').textContent=song.chartName==='本机生成谱'?'本机谱':song.chartName;$('fixed').title=tip;
   $('rankMain').hidden=!(views.ranks.available()&&song.boards?.[st.level]);
-  $('patternHelp').textContent=seed?'随机谱 #'+$('seed').value+' 按乐句更换键位与路线，时点和长按时值不变。重打保留这张谱。输入 00001 至 99999 的谱号可复现同一首歌、同一难度的编排。':about;
   const stats=NOTE_KINDS.map(([name,fn])=>[name,notes.filter(fn).length]).filter(([,v])=>v)
     .map(([k,v])=>k+' '+v+(k==='连星'?' 颗（'+notes.filter(n=>n.star==='link'&&!n.chainPos).length+' 组）':''));
   $('inventory').replaceChildren(...stats.map(value=>{

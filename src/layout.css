@@ -52,3 +52,4 @@ body:not(.hints) #next,body:not(.hints) #guide{display:none}
 @media(max-height:550px) and (min-width:621px){.songs #rulesOpen{padding:6px 12px;font-size:12px}}
 /* Laid out while hidden, so its heavy italic font is loaded before the first hit. */
 #readout[hidden]{display:block!important;visibility:hidden}
+#creditList a{color:inherit;text-underline-offset:3px}#creditList p{margin:5px 0}

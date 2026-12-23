@@ -142,17 +142,22 @@ async function showList(){
   const credited=SONGS.filter(s=>s.license);
   $('builtinBox').hidden=!SONGS.length;
   $('credits').hidden=!credited.length;
+  // One line per song. The names link to the source and to the licence, as CC BY asks.
+  const link=(text,url)=>{
+    if(!/^https?:/.test(url||''))return document.createTextNode(text);
+    const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_blank';a.rel='noopener';return a;
+  };
   $('creditList').replaceChildren(...credited.map(s=>{
     const p=document.createElement('p');
-    p.textContent=[('《'+s.title+'》'+(s.artist||'')),s.license.name+(s.license.url?'（'+s.license.url+'）':''),s.source&&'来源：'+s.source,s.changes&&'改动：'+s.changes,s.note].filter(Boolean).join('　');
+    p.append(link(s.title,s.source),' · '+(s.artist||'')+' · ',link(s.license.name,s.license.url));
+    if(s.changes&&/^CC BY/.test(s.license.name))p.append(' · '+s.changes);
     return p;
-  }));
+  }),Object.assign(document.createElement('p'),{textContent:'歌曲仅供在本游戏内游玩，请勿提取音频另用。'}));
   const mine=await listSongs();
   $('mineList').replaceChildren(...mine.map(s=>row(s.title,timeText(s.duration)+' · '+(s.own?'共享谱':'本机生成谱')+' · '+Object.values(s.analysis.charts).map(c=>c.length).join(' / ')+' 个音符',st.song?.id===s.id,[
     ['删除',b=>forget(s,b)],...(s.own?[['换回本机谱',()=>restoreOwn(s)]]:[]),['导出谱面',()=>exportChart(s)],play(s.id)])));
-  $('mineNote').textContent=!mine.length?'还没有导入歌曲。可以一次选多首，也可以把文件拖进页面。':
-    isLasting()?'共 '+mine.length+' 首，占用 '+Math.max(1,Math.round(mine.reduce((n,s)=>n+s.bytes,0)/1048576))+' MB。只存在这台设备的浏览器里，清除浏览数据会一起删掉。':
-    '这个浏览器不允许保存文件，关闭页面后需要重新导入。';
+  $('mineNote').textContent=!isLasting()?'关闭页面后需要重新导入。':!mine.length?'还没有歌曲':
+    mine.length+' 首 · '+Math.max(1,Math.round(mine.reduce((n,s)=>n+s.bytes,0)/1048576))+' MB · 只存在本机';
 }
 export function setupLibrary(){
   $('library').onclick=()=>{pause();$('songBox').showModal();showList();};
