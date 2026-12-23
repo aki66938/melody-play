@@ -16,17 +16,17 @@ import {createJudge,keysFor} from '../src/play/input.js';
 import {createScore} from '../src/play/score.js';
 
 const page=name=>buildEdition(name,[]).html,script=html=>html.match(/<script>([\s\S]*?)<\/script>/)[1];
-test('Both editions differ only where they should',()=>{
-  const toy=page('toy'),open=page('open');
+test('The editions differ only where they should',()=>{
+  const toy=page('toy'),open=page('open'),web=page('web');
   assert(toy.includes('s1.hdslb.com')&&!open.includes('hdslb'));
-  for(const html of [toy,open]){
+  for(const html of [toy,open,web]){
     new vm.Script(script(html));
     assert(!/\bfetch\(|XMLHttpRequest|<a\s|window\.open/.test(html));
     const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
     for(const m of html.matchAll(/\$\('([^']+)'\)/g))assert(ids.has(m[1]),'Missing DOM id: '+m[1]);
   }
   const strip=html=>html.replace(/const EDITION=.*\n/,'').replace(/script-src[^;]*;/,'');
-  assert.equal(strip(toy),strip(open));
+  assert.equal(strip(toy),strip(open));assert.equal(strip(web),strip(open));
 });
 test('The worker source gives the same notes as the modules',()=>{
   const code=script(page('open')),at=code.indexOf('function analysisKit()'),end=code.indexOf('\nconst _analysis_index={...analysisKit()');
@@ -47,9 +47,11 @@ test('ZIP entries are listed with their real sizes',()=>{
   const z=zip([['一.txt',Buffer.from('a'.repeat(500))],['b/c.js',Buffer.from('x')]]);
   assert.equal(z.readUInt32LE(0),0x04034b50);assert.equal(z.readUInt16LE(z.length-12),2);
 });
-test('No audio is tracked by git, and third-party songs stay out of the open edition',t=>{
+test('Only the author\'s own audio is tracked by git, and third-party songs stay out of the open edition',t=>{
   const root=path.resolve(import.meta.dirname,'..'),git=spawnSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'});
   if(git.status)return t.skip('不是 git 仓库');
-  assert.deepEqual(git.stdout.split('\0').filter(f=>/\.(mp3|wav|ogg|m4a|flac|opus|aac|zip)$/i.test(f)),[]);
+  assert.deepEqual(git.stdout.split('\0').filter(f=>/\.(mp3|wav|ogg|m4a|flac|opus|aac|zip)$/i.test(f)&&f!=='songs/good-model/audio.mp3'),[]);
   assert(readSongs(root,'open').every(s=>s.artist==='aki66938'));
+  assert(readSongs(root,'web').every(s=>s.license.name==='作者本人作品'));
+  assert.deepEqual(readSongs(root,'web').map(s=>s.id),['good-model']);
 });

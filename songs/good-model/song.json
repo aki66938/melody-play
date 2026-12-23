@@ -10,9 +10,7 @@
   "source": "https://github.com/aki66938",
   "origin": "aki66938 的原创歌曲，2026-12-13 完成",
   "note": "aki66938 的原创歌曲，作者本人放入游戏。作词 aki66938（与 Claude 合作），作曲、编曲和演唱由 Suno 生成",
-  "editions": [
-    "toy"
-  ],
+  "editions": ["toy", "web"],
   "order": 1,
   "boards": {}
 }

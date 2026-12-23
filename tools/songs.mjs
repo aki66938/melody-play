@@ -11,7 +11,9 @@ export function readSongs(root,edition){
     if(!info.title||!info.artist)fail('缺少歌名或作者');
     if(!info.license?.name||!info.source)fail('缺少许可或来源');
     if(!info.origin)fail('缺少 origin（首发出处）。为商业音游写的独占供曲不能收录');
-    if(!info.editions?.every(e=>['toy','open'].includes(e)))fail('editions 只能是 toy 或 open');
+    if(!info.editions?.every(e=>['toy','open','web'].includes(e)))fail('editions 只能是 toy、open 或 web');
+    // The web page is public and serves its files to anyone, so third-party audio stays out.
+    if(info.editions.includes('web')&&info.license.name!=='作者本人作品')fail('在线版只能放作者本人的歌');
     // A song on hold stays here with its reason and goes into no edition.
     if(info.held)continue;
     if(edition!=='local'&&!info.editions.includes(edition))continue;

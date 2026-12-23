@@ -8,7 +8,7 @@ import {matchPrint} from '../songs/align.js';
 import {$,timeText,hint,isChinese,openDialog,setting} from './dom.js';
 import {st,views} from './state.js';
 import {listenTo} from './audio.js';
-import {lock} from './hud.js';
+import {lock,repaint} from './hud.js';
 import {pause,reset} from './round.js';
 import {useLevel} from './chart-panel.js';
 
@@ -17,7 +17,7 @@ const explain=e=>isChinese(e?.message)?e.message:'浏览器无法读取这首歌
 let stopImport=false;
 
 function put(song,clip,analysis){
-  Object.assign(st,{song,clip,analysis,seed:0});
+  Object.assign(st,{song,clip,analysis,seed:0,empty:false});
   listenTo(clip);
   views.stage.dress(song);
   $('title').textContent=song.title;
@@ -184,5 +184,7 @@ export async function openFirst(){
   if(first)await openSong(first.id);
   if(st.clip)return;
   if(SONGS[0]&&first!==SONGS[0])await openSong(SONGS[0].id);
-  if(!st.clip&&!first){lock(false);$('title').textContent='还没有歌曲';$('meta').textContent='';hint('点右上角的「选歌」，导入一首自己的歌。');}
+  if(st.clip||first)return;
+  st.empty=EDITION.imports;views.stage.dress({id:'empty',title:'万曲召来'});
+  lock(false);$('title').textContent='还没有歌曲';$('meta').textContent='';repaint();
 }

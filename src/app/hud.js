@@ -111,6 +111,7 @@ function lightPads(t,n){
   }
 }
 export function repaint(){
+  if(st.empty){$('live').querySelector('.board').classList.add('cover');views.stage.draw({pre:true,level:'',meta:'选一首歌，马上开打'});return;}
   if(st.done||!st.judge||!st.clip)return;
   const at=toSong(),t=at-st.shift,n=st.judge.n,auto=$('auto').checked,hot=isHot(t);
   $('elapsed').style.width=Math.min(100,Math.max(0,100*at/st.clip.duration))+'%';
@@ -130,6 +131,7 @@ export function repaint(){
 export function playText(){
   const word=st.busy?'请稍等…':st.done?'再来一次':st.playing?'暂停':st.pre?($('auto').checked?'播放演示':$('practice').checked?'开始练习':'开始演奏'):'继续';
   $('field').classList.toggle('touchPlaying',st.playing);
+  if(st.empty&&!st.busy){$('play').innerHTML='<svg><use href="#i-folder"/></svg>导入一首歌';return;}
   $('play').innerHTML='<svg><use href="#i-'+(st.playing?'pause':'play')+'"/></svg>'+word+' <span>空格</span>';
 }
 const NEEDS_SONG=['play','auto','practice','back','offset','rulesOpen','starOpen','retry','toMenu','tryManual','fixed','random','reroll','seed','another'];
@@ -137,6 +139,6 @@ export function lock(on){
   st.busy=on;
   for(const b of document.querySelectorAll('button[data-level]'))b.disabled=on||!st.analysis;
   $('library').disabled=on;
-  for(const id of NEEDS_SONG)$(id).disabled=on||!st.notes.length;
+  for(const id of NEEDS_SONG)$(id).disabled=on||!(st.notes.length||st.empty&&(id==='play'||id==='rulesOpen'));
   playText();
 }

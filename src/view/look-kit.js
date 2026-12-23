@@ -60,8 +60,8 @@ export function makeLook(brush,cfg){
     if(T.edge){c.strokeStyle=T.edge;c.lineWidth=box.size*.20;c.lineJoin='round';box.lines.forEach((s,i)=>c.strokeText(s,0,at(i)));}
     c.fillStyle=c.strokeStyle=T.fill;box.lines.forEach((s,i)=>heavy(c,s,0,at(i),box.size));c.restore();
     setFont(c,small);c.fillStyle=T.small||T.fill;
-    if(T.edge){c.strokeStyle=T.edge;c.lineWidth=small*.32;c.strokeText(level+' · '+meta,x,h-m*.6-small*.4);}
-    c.fillText(level+' · '+meta,x,h-m*.6-small*.4);
+    if(T.edge){c.strokeStyle=T.edge;c.lineWidth=small*.32;c.strokeText((level?level+' · ':'')+meta,x,h-m*.6-small*.4);}
+    c.fillText((level?level+' · ':'')+meta,x,h-m*.6-small*.4);
   }
   function cover(level,meta){
     const key=level+'/'+meta;

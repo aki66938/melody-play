@@ -119,6 +119,7 @@ export function reset(){
   hint('');
 }
 export async function toggle(){
+  if(st.empty&&!st.busy){$('song').click();return;}
   if(st.busy||st.starting||!st.clip||!st.notes.length)return;
   if(st.playing){pause();return;}
   if(st.done)reset();

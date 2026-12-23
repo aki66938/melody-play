@@ -8,5 +8,10 @@
     "title": "万曲召来 · 四向八键",
     "sdk": "",
     "imports": true
+  },
+  "web": {
+    "title": "万曲召来 · 四向八键",
+    "sdk": "",
+    "imports": true
   }
 }
