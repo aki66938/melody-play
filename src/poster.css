@@ -42,7 +42,6 @@ h1{font-family:var(--black);font-weight:900;letter-spacing:0}h1 small{font-famil
 .mid b{font-family:var(--black);font-weight:900}
 #guide.roll span{background:#333}#guide.roll .now{background:var(--main);color:#111}
 #starOpen.hasStars,.starText,#soundOpen{color:#ffd84a}#syncFix{color:#111;background:#ffd84a}
-footer{border-top:2px solid #333}#notice{color:#b9b9b9}
 input[type=checkbox]{border-radius:0;background:#444}input[type=checkbox]:after{border-radius:0}input:checked[type=checkbox]{background:var(--main)}input:checked[type=checkbox]:after{background:#111}
 
 #results{color:#111}
@@ -76,3 +75,51 @@ dialog h2{font-family:var(--black);font-weight:900}dialog p{color:#e2e2e2}
 @media(max-width:620px){#readout{display:none}}
 .pad button>b{transform:translate(-13%,-12%)}
 @media(max-width:740px),(max-height:550px){.pad kbd{width:17px;height:17px}.pad kbd svg{width:11px;height:11px}}
+
+/* Main screen: song, difficulty, play. The stage takes whatever height is left. */
+main{min-height:var(--vh);display:flex;flex-direction:column}
+#live{flex:1;display:flex;flex-direction:column;justify-content:center}
+.board{flex:1 1 auto;min-height:225px;max-height:700px}
+#stage,.board #stage{position:absolute;inset:0;width:100%;height:100%}
+header{display:flex;flex-wrap:nowrap;justify-content:space-between}
+.levels span{display:none}.songs{gap:2px}.songs button{background:#262626;padding:9px 16px}
+#rulesOpen.fresh{background:#fff;color:#111}
+.ctrl{margin-top:0}body.hints .ctrl{margin-top:14px}
+body:not(.hints) #next,body:not(.hints) #guide{display:none}
+.mid .ctrl{gap:4px}#play{min-width:210px;height:54px;font-size:18px}#back{height:54px;width:54px}
+.toast{position:fixed;z-index:8;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:94vw;display:flex;align-items:center;gap:12px;background:#fff;color:#111;padding:0 16px;pointer-events:none}
+.toast button{pointer-events:auto}.toast button.text{color:#111}
+#notice,#notice.bad{margin:0;color:#111;font-size:14px;font-weight:600;padding:9px 0}#notice.bad{color:#c22000}#notice:empty{display:none}
+/* Help and settings sheets. */
+#rules,#settings{width:min(560px,94vw)}#rules .labModes{margin-bottom:18px}.fine{font-size:13px;color:#b9b9b9}
+.keymap{display:flex;justify-content:space-around;gap:14px;background:var(--main);padding:20px 10px;margin-bottom:14px}
+.keymap>div{display:grid;grid-template-columns:repeat(3,46px);grid-auto-rows:46px;gap:4px}
+.keymap i{display:grid;place-items:center;background:#111;color:var(--color);font:900 20px var(--black)}.keymap .round i{border-radius:50%}
+.keymap i:nth-child(1){grid-area:1/2}.keymap i:nth-child(2){grid-area:2/3}.keymap i:nth-child(3){grid-area:3/2}.keymap i:nth-child(4){grid-area:2/1}
+.keymap svg{width:24px;height:24px;stroke:none}.keymap path{fill:currentColor}
+.kinds{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.kinds li{display:flex;gap:14px;align-items:center}
+.kinds svg{width:104px;height:58px;padding:5px 4px;background:var(--main);stroke:none;stroke-width:0}
+.kinds b{font-size:16px}.kinds em{font-style:normal;font-size:11px;background:#ffd84a;color:#111;padding:1px 6px;margin-left:8px}.kinds span{display:block;font-size:13px;line-height:1.5;color:#d6d6d6}
+.set{display:flex;align-items:center;gap:14px;min-height:46px;padding:6px 0;border-top:1px solid #333;cursor:pointer}.set>span{flex:1}.set small{display:block;font-size:12px}
+.set input[type=checkbox]{width:44px;height:24px;cursor:pointer;margin:0}.set input[type=checkbox]:after{width:18px;height:18px;left:3px;top:3px}.set input:checked[type=checkbox]:after{left:23px}
+.set button{padding:8px 16px}.set #offset{width:min(150px,30vw);accent-color:var(--main)}
+#settings .patterns{justify-content:flex-start;flex-wrap:wrap}#settings .sources button{padding:9px 18px;font-size:14px}
+#settings button,#rules>section button{background:#333}#settings .sources [aria-pressed=true]{background:#fff}#settings form button,#rules form button{background:none}
+#addMore{margin:14px 0 0;width:100%;padding:12px}
+@media(max-width:740px){
+  header{flex-wrap:wrap}.levels{order:3;flex:1 0 100%}.levels button{padding:9px 8px;font-size:14px}.songs button{padding:8px 11px;font-size:13px}
+}
+@media(max-width:620px){
+  .board{min-height:200px}.mid,.mid .ctrl{display:flex;flex-direction:column;align-items:stretch;gap:4px}.mid .ctrl{flex-direction:row}
+  body.hints .ctrl{margin-top:4px}#play{flex:1;height:48px;font-size:17px}#back{height:48px;width:48px}
+  .keymap>div{grid-template-columns:repeat(3,40px);grid-auto-rows:40px}.kinds svg{width:84px;height:48px}.kinds li{gap:10px}
+}
+@media(max-height:550px) and (min-width:621px){
+  header{flex-wrap:nowrap}.levels{order:0;flex:none}.board{min-height:140px}#play{height:42px;font-size:15px}#back{height:42px;width:42px}
+  .songs button,.levels button{padding:6px 12px;font-size:12px}body.hints .ctrl{margin-top:4px}
+}
+#rulesOpen,#soundOpen,#starOpen{font-size:inherit;gap:6px;font-weight:700}
+.songs #rulesOpen{padding:9px 16px}#settings #soundOpen{padding:9px 18px;color:#fff}#rules #starOpen{padding:10px 18px}
+#settings .patterns{justify-self:start;margin:4px 0}#settings .sources{flex:none}#reroll svg{stroke:var(--main)}
+@media(max-width:740px){.songs #rulesOpen{padding:8px 11px;font-size:13px}}
+@media(max-height:550px) and (min-width:621px){.songs #rulesOpen{padding:6px 12px;font-size:12px}}

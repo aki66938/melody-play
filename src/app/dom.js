@@ -10,4 +10,5 @@ export const setting=(key,value)=>{
   return null;
 };
 export const isChinese=text=>/[\u4e00-\u9fa5]/.test(text||'');
-export const openDialog=()=>document.querySelector('dialog[open]');
+// The one on top. Later dialogs in the page open above earlier ones.
+export const openDialog=()=>[...document.querySelectorAll('dialog[open]')].pop();

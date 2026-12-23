@@ -22,7 +22,6 @@ function describe(){
   $('random').setAttribute('aria-pressed',String(!!seed));
   $('seedBox').hidden=!seed;
   $('seed').value=seed?String(seed).padStart(5,'0'):'';
-  $('advancedHelp').hidden=st.level!=='hard';
   $('origin').hidden=song.kind!=='mine';$('origin').textContent=song.chartName;$('origin').title=about;
   $('fixed').textContent=song.chartName==='本机生成谱'?'本机谱':song.chartName;$('fixed').title=tip;
   $('rankMain').hidden=!(views.ranks.available()&&song.boards?.[st.level]);
@@ -48,8 +47,6 @@ export function useLevel(name){
   st.plan=makeScorePlan(st.notes);st.actions=chartActions(st.notes);
   st.lead=Math.min(1.33,Math.max(.84,126/(analysis.bpm||115)));
   st.limit=name==='hard'?4:3;
-  const stars=st.notes.some(n=>n.star);
-  $('starHelp').hidden=!stars;$('starOpen').classList.toggle('hasStars',stars);
   views.results.rules(st.plan,st.notes,st.clip.duration);
   for(const b of document.querySelectorAll('button[data-level]')){
     b.setAttribute('aria-pressed',String(b.dataset.level===name));

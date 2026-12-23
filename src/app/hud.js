@@ -124,7 +124,8 @@ export function repaint(){
     if($('meta').textContent!==label)$('meta').textContent=label;
   }
   views.stage.draw({g:st.judge,t,notes:st.notes,feedback:st.feedback,pre:st.pre,lead:st.lead,limit:st.limit,
-    hot,combo:st.book.state.combo,level:LEVELS[st.level],meta:st.tempoOverview});
+    hot,combo:st.book.state.combo,level:LEVELS[st.level],
+    meta:st.tempoOverview+(st.seed?' · 随机谱':'')});
 }
 export function playText(){
   const word=st.busy?'请稍等…':st.done?'再来一次':st.playing?'暂停':st.pre?($('auto').checked?'播放演示':$('practice').checked?'开始练习':'开始试打'):'继续';
@@ -135,7 +136,7 @@ const NEEDS_SONG=['play','auto','practice','back','offset','rulesOpen','starOpen
 export function lock(on){
   st.busy=on;
   for(const b of document.querySelectorAll('button[data-level]'))b.disabled=on||!st.analysis;
-  for(const id of ['open','library'])$(id).disabled=on;
+  $('library').disabled=on;
   for(const id of NEEDS_SONG)$(id).disabled=on||!st.notes.length;
   playText();
 }

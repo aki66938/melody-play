@@ -59,7 +59,7 @@ export function endRound(){
   views.ranks.settle(rankEntry({boards:song.boards,local:song.kind==='mine',level:st.level,seed:st.seed,stars:$('starsOn').checked,mode,failed:s.failed}),s.score);
   adviseOffset();
   audio.bank.play(s.full?'perfect':s.clear?'clear':'fail',0,0,{key:audio.scale.tonic});
-  hint(s.failed?'能量耗尽。切到练习模式，可以打到曲终。':'偏早、偏晚只统计PERFECT 以外的有效按键。');
+  hint(s.failed?'能量耗尽。切到练习模式，可以打到曲终。':'');
 }
 // The median of a whole round separates a device delay from ordinary scatter.
 let advice=0;
@@ -75,7 +75,7 @@ export function setOffset(ms){
   setting('offset',ms);
 }
 export function takeAdvice(){
-  setOffset(advice);$('syncFix').hidden=true;hint('已把谱面偏移调到 '+$('delay').textContent+'，下一轮生效。');
+  setOffset(advice);$('syncFix').hidden=true;hint('已把声音校准调到 '+$('delay').textContent+'，下一轮生效。');
 }
 export function frame(){
   if(!st.playing)return;
@@ -106,11 +106,6 @@ export function pause(){
   st.ai=st.si=next<0?st.actions.length:next;
   st.feedback=[];playText();repaint();
 }
-const HELP={
-  easy:'看箭头方向，重合时按。WASD 和方向键都可以。',
-  normal:'一个箭头按任一侧，两个箭头两手一起按，长按到尾端松手。',
-  hard:'两个箭头左右手各按一个。金色留键可按住加分，另一手继续打。'
-};
 export function reset(){
   if(!st.notes.length)return;
   st.playing=false;stopSound();
@@ -120,7 +115,7 @@ export function reset(){
   st.book=createScore(st.notes,st.level,$('practice').checked,st.plan);
   st.judge=createJudge(st.notes,e=>onNote(e,false),e=>onNote(e,true),credit);
   playText();repaint();
-  hint(st.seed?'随机谱 #'+$('seed').value+'　输入谱号可复现，换谱会重新开始。':HELP[st.level]);
+  hint('');
 }
 export async function toggle(){
   if(st.busy||st.starting||!st.clip||!st.notes.length)return;
@@ -131,7 +126,7 @@ export async function toggle(){
     await prepareSound();
     if(document.hidden||st.busy||openDialog())return;
     startMusic();
-    st.pre=false;st.playing=true;playText();frame();
+    st.pre=false;st.playing=true;hint('');playText();frame();
   }catch(e){
     if(audio.bank)stopSound();
     st.playing=false;playText();hint(isChinese(e.message)?e.message:'无法启动声音，请在新版浏览器中打开。',true);

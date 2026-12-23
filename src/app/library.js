@@ -79,8 +79,8 @@ export const addFiles=files=>busy('正在导入…',async()=>{
   if(failed.length)hint((opened?'已导入 '+opened+' 首。':'')+failed.slice(0,2).join('　')+(failed.length>2?'　等 '+failed.length+' 个':''),true);
   else if(said)hint(said);
   else if(!kept)hint('已导入。这个浏览器不允许保存文件，关闭页面后需要重新导入。');
-  else if(opened>1)hint('已导入 '+opened+' 首，都在「曲库」里。');
-  else if(opened)hint(known?'这首歌已经在曲库里，直接打开了。':'已存进「曲库」，下次不用再选文件。');
+  else if(opened>1)hint('已导入 '+opened+' 首，都在「选歌」里。');
+  else if(opened)hint(known?'这首歌已经在曲库里，直接打开了。':'已存进「选歌」，下次不用再选文件。');
 });
 async function addChart(file){
   if(file.size>8*1024*1024)throw Error('这不是有效的谱面文件。');
@@ -152,10 +152,9 @@ async function showList(){
 export function setupLibrary(){
   $('library').onclick=()=>{pause();$('songBox').showModal();showList();};
   $('stopImport').onclick=()=>{stopImport=true;$('stopImport').hidden=true;};
-  for(const id of ['open','addMore','mineTitle','mineNote'])$(id).hidden=!EDITION.imports;
+  for(const id of ['addMore','mineTitle','mineNote'])$(id).hidden=!EDITION.imports;
   if(!EDITION.imports)return;
   const choose=()=>{pause();$('song').click();};
-  $('open').onclick=choose;
   $('addMore').onclick=()=>{$('songBox').close();choose();};
   $('song').onchange=e=>{const files=[...e.target.files];e.target.value='';if(files.length)addFiles(files);};
   let depth=0;const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -165,7 +164,7 @@ export function setupLibrary(){
   addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault();});
   addEventListener('drop',e=>{
     if(!hasFiles(e))return;
-    e.preventDefault();cover(false);openDialog()?.close();
+    e.preventDefault();cover(false);while(openDialog())openDialog().close();
     if(!st.busy&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files);
   });
 }

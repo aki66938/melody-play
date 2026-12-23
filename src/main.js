@@ -12,6 +12,7 @@ import {pause,reset,restart,toggle,setOffset,takeAdvice} from './app/round.js';
 import {setupControls} from './app/controls.js';
 import {setupChartPanel} from './app/chart-panel.js';
 import {setupSoundPanel} from './app/sound-panel.js';
+import {setupMenu} from './app/menu.js';
 import {setupLibrary,openFirst} from './app/library.js';
 
 views.stage=setupStage($('stage'));
@@ -21,7 +22,7 @@ views.lab=setupStarLab($,(kind,k=0)=>{
   if($('sfx').checked)blip(bank=>{if($('starLab').open)bank.play(kind,k,0,{tone:kind==='link'?[0,2,4,7][k]:kind==='linkEnd'?7:0});});
 });
 audio.onInterrupt=()=>{pause();hint('声音被系统中断，点「继续」接着打。',true);};
-setupControls();setupChartPanel();setupSoundPanel();setupLibrary();
+setupControls();setupChartPanel();setupSoundPanel();setupMenu();setupLibrary();
 new ResizeObserver(()=>{views.stage.resize();repaint();}).observe($('stage'));
 
 for(const id of ['auto','practice'])$(id).onchange=()=>{
@@ -30,8 +31,6 @@ for(const id of ['auto','practice'])$(id).onchange=()=>{
 };
 const showRanks=()=>{pause();views.ranks.open(st.song.boards[st.level],st.level);};
 $('rankMain').onclick=$('rankOpen').onclick=showRanks;
-$('rulesOpen').onclick=()=>{pause();$('rules').showModal();};
-$('starOpen').onclick=()=>{pause();views.lab.open();};
 $('play').onclick=$('retry').onclick=toggle;
 $('back').onclick=restart;
 $('toMenu').onclick=()=>{reset();$('play').focus({preventScroll:true});};

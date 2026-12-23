@@ -24,19 +24,10 @@
       <button data-level="normal" aria-label="标准" aria-pressed="true" title="标准 · 旋律与长按、双押，切换后从头开始">标准<span></span></button>
       <button data-level="hard" aria-label="挑战" aria-pressed="false" title="挑战 · 加入点接长按、留键和异色双押，切换后从头开始">挑战<span></span></button>
     </div>
-    <div class="patterns">
-      <div class="sources" role="group" aria-label="谱面模式">
-        <button id="fixed" aria-pressed="true" title="固定谱 · 每次都按相同顺序演奏">固定谱</button>
-        <button id="random" aria-pressed="false" title="按乐句重排键位与路线，保持原曲节奏">随机谱</button>
-      </div>
-      <div id="seedBox" hidden>
-        <label title="谱号 · 输入同一号码可重现该曲的对应随机谱">#<input type="text" inputmode="numeric" id="seed" aria-label="随机谱号" maxlength="5" autocomplete="off" spellcheck="false"></label>
-        <button id="reroll" aria-label="换一张随机谱" title="换一张随机谱，从头开始"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 5 12 11 12h4m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q1-3 3-3h4m-4-4 4 4-4 4"/></svg></button>
-      </div>
-    </div>
-    <div class="songs"><button id="library" class="text" title="内置曲和导入过的歌">曲库</button>
-      <button id="open"><svg><use href="#i-folder"/></svg>选歌</button><input type="file" id="song" accept="audio/*,.wav,.mp3,.flac,.m4a,.aac,.ogg,.opus,.json" multiple hidden>
-    </div>
+    <nav class="songs">
+      <button id="library">选歌</button><button id="rulesOpen">玩法</button><button id="rankMain" hidden>排行榜</button><button id="settingsOpen">设置</button>
+      <input type="file" id="song" accept="audio/*,.wav,.mp3,.flac,.m4a,.aac,.ogg,.opus,.json" multiple hidden>
+    </nav>
   </header>
   <section id="live">
     <div class="board">
@@ -91,26 +82,75 @@
       <button id="retry" class="primary"><svg><use href="#i-retry"/></svg>再来一次</button>
     </div>
   </section>
-  <footer>
-    <div class="options">
-      <label><input id="auto" type="checkbox">自动演示</label>
-      <label><input id="practice" type="checkbox">练习模式</label>
-      <label><input id="sfx" type="checkbox" checked>打击音</label><button id="soundOpen" class="text">音色</button>
-      <label class="sync">谱面偏移<input type="range" id="offset" min="-250" max="250" value="0" step="5"><output id="delay">0 ms</output></label>
-    </div>
-    <div class="helps"><button id="rankMain" class="text" hidden>排行榜</button><button id="starOpen" class="text"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 7 1-5 5 .9 7-5.9-3.1-6 3.1 1-7-5-5 7-1z"/></svg>星键试按</button>
-    <button id="rulesOpen" class="text"><svg><use href="#i-info"/></svg>玩法与计分</button></div>
-  </footer>
-  <div id="notice" role="status">选一首歌，马上变成音游。音频只留在本机。</div><button id="stopImport" class="text" hidden>停止导入</button>
+  <div class="toast"><div id="notice" role="status"></div><button id="stopImport" class="text" hidden>停止导入</button></div>
 <div id="dropCover" hidden><b>松手导入</b><span>可以同时放多首歌和谱面文件</span></div>
 </main>
 <dialog id="songBox" aria-labelledby="songBoxTitle">
-  <form method="dialog"><h2 id="songBoxTitle">曲库</h2><button aria-label="关闭曲库">×</button></form>
+  <form method="dialog"><h2 id="songBoxTitle">选歌</h2><button aria-label="关闭选歌">×</button></form>
+  <button id="addMore" class="primary">导入歌曲或谱面</button>
   <h3>内置曲</h3><ul id="builtinList" class="songList"></ul>
   <details id="credits" hidden><summary>歌曲署名与许可</summary><div id="creditList"></div></details>
   <h3 id="mineTitle">我的歌</h3><ul id="mineList" class="songList"></ul>
   <p id="mineNote"></p>
-  <button id="addMore">导入歌曲或谱面</button>
+</dialog>
+<dialog id="rules" aria-labelledby="helpTitle">
+  <form method="dialog"><h2 id="helpTitle">玩法</h2><button aria-label="关闭玩法">×</button></form>
+  <div class="labModes tabs" role="group" aria-label="玩法分类"><button data-page="keys">按键</button><button data-page="notes">音符</button><button data-page="score">计分</button></div>
+  <section data-sheet="keys">
+    <div class="keymap" aria-hidden="true">
+      <div><i style="--color:var(--c0)">W</i><i style="--color:var(--c1)">D</i><i style="--color:var(--c2)">S</i><i style="--color:var(--c3)">A</i></div><div class="round"><i style="--color:var(--c0)"><svg viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg></i><i style="--color:var(--c1)"><svg viewBox="0 0 24 24"><path transform="rotate(90 12 12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg></i><i style="--color:var(--c2)"><svg viewBox="0 0 24 24"><path transform="rotate(180 12 12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg></i><i style="--color:var(--c3)"><svg viewBox="0 0 24 24"><path transform="rotate(270 12 12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg></i></div>
+    </div>
+    <p><b>箭头指哪就按哪。</b>左手 WASD 和右手方向键是同样的四个方向，一个箭头按哪边都行。</p>
+    <p>飞来的箭头和目标重合、外圈刚好走满时按下。</p>
+    <p>手机和平板直接点画面下方的八个键。</p>
+    <p>空格开始或暂停。切到别的窗口会自动暂停。</p>
+  </section>
+  <section data-sheet="notes" hidden>
+    <ul class="kinds">
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="48" cy="24" r="21" fill="#111"/><circle cx="48" cy="24" r="17" fill="none" stroke="#fff" stroke-width="2"/><path fill="#36e28a" transform="translate(48 24) rotate(0) scale(0.8) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>单按</b><span>按一下箭头方向，左右手都可以。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><rect x="12" y="4" width="72" height="40" rx="20" fill="#111"/><rect x="16" y="8" width="64" height="32" rx="16" fill="none" stroke="#fff" stroke-width="2"/><path stroke="#fff" stroke-width="3" d="M22 20h9m-9 8h9m34-8h9m-9 8h9"/><path fill="#4ab6ff" transform="translate(48 24) rotate(180) scale(0.8) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>长按</b><span>按住，外圈再次走满时松开。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" d="M26 3 47 24 26 45 5 24z"/><path fill="none" stroke="#fff" stroke-width="2" d="M26 9 41 24 26 39 11 24z"/><path fill="#c993ff" transform="translate(26 24) rotate(270) scale(0.62) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/><path fill="#111" d="M70 3 91 24 70 45 49 24z"/><path fill="none" stroke="#fff" stroke-width="2" d="M70 9 85 24 70 39 55 24z"/><path fill="#36e28a" transform="translate(70 24) rotate(0) scale(0.62) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>双押</b><span>左右手同时按。两个方向不同时，左边的用左手，右边的用右手。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path stroke="#111" stroke-width="6" d="M16 24h64"/><circle cx="16" cy="24" r="13" fill="#111"/><path fill="#ff7146" transform="translate(16 24) rotate(90) scale(0.5) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/><circle cx="48" cy="24" r="13" fill="#111"/><path fill="#ff7146" transform="translate(48 24) rotate(90) scale(0.5) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/><circle cx="80" cy="24" r="13" fill="#111"/><path fill="#fff" transform="translate(80 24) rotate(90) scale(0.5) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>连打</b><span>同一个方向快速连按，左右手交替更轻松。最后一下是白色箭头。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" d="M48 2 67 13v22L48 46 29 35V13z"/><path fill="none" stroke="#ffd84a" stroke-width="3" d="M48 8 62 16v16L48 40 34 32V16z"/><path fill="#36e28a" transform="translate(48 24) rotate(0) scale(0.6) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>留键</b><em>挑战</em><span>按下后别松，用另一只手打后面的音符。金边走完得到技巧分，提前松手不会断连。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" stroke="#111" stroke-width="9" d="M48 6l5.300 11.700 12.700 1.500-9.400 8.700 2.500 12.600L48 34.200 36.900 40.500l2.500-12.600L30 19.200l12.700-1.500z"/><path fill="#ffd84a" stroke="none" d="M48 6l5.300 11.700 12.700 1.500-9.400 8.700 2.500 12.600L48 34.200 36.900 40.500l2.500-12.600L30 19.200l12.700-1.500z"/></svg><div><b>星键</b><em>标准、挑战</em><span>按任意键都行。连着的星星逐颗点，并排的两颗两手各点一下。触屏也可以在画面上短滑。</span></div></li>
+    </ul>
+    <button id="starOpen">星键试按</button>
+    <p class="fine">这张谱里有：<span id="inventory"></span></p>
+  </section>
+  <section data-sheet="score" hidden>
+    <p>每首歌满分 1,000,000。判定分按下表计算，最高连击占 10 万，连星和留键的技巧分共 5 万。GREAT 以上才续连。</p>
+    <div id="pointTable"></div>
+    <h3>评级</h3>
+    <div id="thresholds"></div>
+    <p>达到 C 就算通关，没到为 D。能量耗尽会提前结束，记为 F。</p>
+    <h3>高潮段</h3>
+    <p id="chanceHelp"></p>
+    <p class="fine" id="currentGoal"></p>
+  </section>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <form method="dialog"><h2 id="settingsTitle">设置</h2><button aria-label="关闭设置">×</button></form>
+  <h3>玩法</h3>
+  <label class="set"><span>自动演示<small>看电脑打一遍，不计成绩</small></span><input id="auto" type="checkbox"></label>
+  <label class="set"><span>练习模式<small>能量耗尽也能打完，不计成绩</small></span><input id="practice" type="checkbox"></label>
+  <label class="set"><span>按键提示<small>在开始按钮上方显示下一个该按的键</small></span><input id="hints" type="checkbox"></label>
+  <label class="set"><span>星键<small>标准和挑战难度里出现，切换后从头开始</small></span><input type="checkbox" id="starsOn" checked></label>
+  <h3>谱面</h3>
+  <div class="patterns">
+    <div class="sources" role="group" aria-label="谱面模式">
+      <button id="fixed" aria-pressed="true" title="固定谱 · 每次都按相同顺序演奏">固定谱</button>
+      <button id="random" aria-pressed="false" title="按乐句重排键位与路线，保持原曲节奏">随机谱</button>
+    </div>
+    <div id="seedBox" hidden>
+      <label title="谱号 · 输入同一号码可重现该曲的对应随机谱">#<input type="text" inputmode="numeric" id="seed" aria-label="随机谱号" maxlength="5" autocomplete="off" spellcheck="false"></label>
+      <button id="reroll" aria-label="换一张随机谱" title="换一张随机谱，从头开始"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 5 12 11 12h4m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q1-3 3-3h4m-4-4 4 4-4 4"/></svg></button>
+    </div>
+  </div>
+  <p id="patternHelp" class="fine"></p>
+  <h3>声音</h3>
+  <label class="set"><span>打击音</span><input id="sfx" type="checkbox" checked></label>
+  <div class="set"><span>打击音色和音量</span><button id="soundOpen">更换</button></div>
+  <label class="set sync"><span>声音校准<small>总觉得按晚了就往右调</small></span><input type="range" id="offset" min="-250" max="250" value="0" step="5"><output id="delay">0 ms</output></label>
 </dialog>
 <dialog id="starLab" aria-labelledby="labTitle">
   <form method="dialog"><h2 id="labTitle">星键试按</h2><button aria-label="关闭试按">×</button></form>
@@ -124,7 +164,6 @@
   <div id="labKeys" aria-label="试按键盘"></div>
   <p id="labExplain"></p>
   <p class="labHint">试按区不用跟音乐。也可以在星星上滑动，双星用两指在左右半区各滑一下。</p>
-  <label class="labMode"><input type="checkbox" id="starsOn" checked>标准、挑战启用星键 <small>切换后从头开始</small></label>
 </dialog>
 <dialog id="soundBox" aria-labelledby="soundTitle">
   <form method="dialog"><h2 id="soundTitle">打击音色</h2><button aria-label="关闭音色">×</button></form>
@@ -137,28 +176,6 @@
 <dialog id="rankDialog" aria-labelledby="rankTitle">
   <form method="dialog"><h2 id="rankTitle">排行榜</h2><button aria-label="关闭排行榜">×</button></form>
   <p id="rankState" role="status"></p><ol id="rankList"></ol>
-</dialog>
-<dialog id="rules" aria-labelledby="helpTitle">
-  <form method="dialog"><h2 id="helpTitle">玩法与计分</h2><button aria-label="关闭规则">×</button></form>
-  <p id="inventory"></p>
-  <p>箭头指哪就按哪。WASD 和方向键（↑←↓→）是同样的四个方向。一个箭头按任一侧，两个箭头左右手同时按。长按头尾各判一次，尾圈重合时松开原键。双押合计一次，按偏差较大的一侧判定。</p>
-  <p id="starHelp" hidden>☆ 单星轻点任一键。连星每颗点一次，建议 D、← 交替。双星左右各点一键，间隔不超过 76 毫秒，不必同时按住。触屏可在画面短滑，双星要在左右半区各滑一次。整串都达到 GREAT 以上，得到一份技巧分。</p>
-  <div id="advancedHelp" hidden>
-    <p><b>异向双押</b>　两个箭头方向不同。左边的用左手 WASD，右边的用右手方向键。例如 ↑ 和 → 按 W 和 →。</p>
-    <p><b>点接长按</b>　先短按，第二拍按住同一方向，尾圈重合时松手。</p>
-    <p><b>留键</b>　按出 GREAT 以上后可继续按住，用另一手打后续单键。金条走满得到一份技巧分，提前松手按时长给一部分，不会断连。</p>
-  </div>
-  <p id="patternHelp"></p>
-  <div id="pointTable"></div>
-  <p>每首歌满分都是 1,000,000。判定分 85 万，按上表的百分比计算。最高连击占 10 万，GREAT 以上才续连。技巧分 5 万，由完整的连星和留键平分。</p>
-  <p id="currentGoal"></p>
-  <h3>评级</h3>
-  <div id="thresholds"></div>
-  <p>达到 C 就算通关，没到为 D。能量耗尽会提前结束，记为 F。</p>
-  <h3>高潮段</h3>
-  <p id="chanceHelp"></p>
-  <p>练习模式可以打到曲终。练习与自动演示不保存纪录。切换模式或难度会重置本轮。正偏移让音符晚到。</p>
-  <small>本版自定判定窗口、能量变化、长按计时与高潮段位置。关闭规则后可按空格继续。</small>
 </dialog>
 <script>/* GAME */</script>
 </body>

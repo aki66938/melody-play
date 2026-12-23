@@ -87,7 +87,9 @@ export function setupPoster(ctx){
     c.fillStyle=pop;c.beginPath();c.arc(w*.80,h*.70,Math.min(w*.42,h*.62),0,tau);c.fill();
     c.fillStyle=c.strokeStyle=INK;c.textBaseline='alphabetic';c.textAlign='left';
     const small=Math.max(11,Math.min(20,h*.045));
-    const box=fit(c,title,w-m*2,h*.62,Math.min(h*.56,w*.40));
+    // A title of up to four characters stays on one line.
+    const few=[...title].length,largest=Math.min(h*.56,w*.40,few<=4?(w-m*2)/few*.97:Infinity);
+    const box=fit(c,title,w-m*2,h*.62,largest);
     setFont(c,box.size);
     box.lines.forEach((line,i)=>heavy(c,line,m-box.size*.03,m+box.size*(.90+1.08*i),box.size));
     c.fillRect(m,h-m-small*2.35,w-m*2,Math.max(2,h*.008));
