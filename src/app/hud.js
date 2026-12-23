@@ -6,7 +6,7 @@ import {st,views} from './state.js';
 import {toSong} from './audio.js';
 
 export const pads=new Map();
-const LEVELS={easy:'入门',normal:'标准',hard:'挑战'};
+const LEVELS={easy:'入门',normal:'标准',hard:'挑战',hell:'地狱'};
 
 function badges(label,count,current,start,first,flip){
   const guide=$('guide');let key=first;

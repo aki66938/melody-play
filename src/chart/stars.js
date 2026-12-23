@@ -2,7 +2,7 @@
 export function starChart(source,level,bpm){
   const notes=source.map(n=>({...n}));
   if(level==='easy'||notes.length<5)return notes;
-  const hard=level==='hard',beat=60/(bpm||120);
+  const hard=level==='hard'||level==='hell',beat=60/(bpm||120);
   const first=notes[0].t,end=notes.at(-1).end;
   let inside=-1;
   const free=notes.map((n,i)=>{

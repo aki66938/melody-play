@@ -25,6 +25,7 @@
       <button data-level="easy" aria-label="入门" aria-pressed="false" title="入门 · 只打单键，切换后从头开始">入门<span></span></button>
       <button data-level="normal" aria-label="标准" aria-pressed="true" title="标准 · 旋律与长按、双押，切换后从头开始">标准<span></span></button>
       <button data-level="hard" aria-label="挑战" aria-pressed="false" title="挑战 · 加入点接长按、留键和异色双押，切换后从头开始">挑战<span></span></button>
+      <button data-level="hell" aria-label="地狱" aria-pressed="false" title="地狱 · 方向全随机，切换后从头开始">地狱<span></span></button>
     </div>
     <nav class="songs">
       <button id="library">选歌</button><button id="rulesOpen">玩法</button><button id="rankMain" hidden>排行榜</button><button id="settingsOpen">设置</button>
@@ -113,8 +114,8 @@
     <li><svg viewBox="0 0 96 48" aria-hidden="true"><rect x="12" y="4" width="72" height="40" rx="20" fill="#111"/><rect x="16" y="8" width="64" height="32" rx="16" fill="none" stroke="#fff" stroke-width="2"/><path stroke="#fff" stroke-width="3" d="M22 20h9m-9 8h9m34-8h9m-9 8h9"/><path fill="#ff7146" transform="translate(48 24) rotate(180) scale(0.8) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>长按</b><span>按住，外圈再次走满时松开。</span></div></li>
     <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" d="M26 3 47 24 26 45 5 24z"/><path fill="none" stroke="#fff" stroke-width="2" d="M26 9 41 24 26 39 11 24z"/><path fill="#36e28a" transform="translate(26 24) rotate(270) scale(0.62) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/><path fill="#111" d="M70 3 91 24 70 45 49 24z"/><path fill="none" stroke="#fff" stroke-width="2" d="M70 9 85 24 70 39 55 24z"/><path fill="#c993ff" transform="translate(70 24) rotate(0) scale(0.62) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>双押</b><span>左右手同时按。两个方向不同时，左边的用左手，右边的用右手。</span></div></li>
     <li><svg viewBox="0 0 96 48" aria-hidden="true"><path stroke="#111" stroke-width="6" d="M16 24h64"/><circle cx="16" cy="24" r="13" fill="#111"/><path fill="#4ab6ff" transform="translate(16 24) rotate(90) scale(0.5) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/><circle cx="48" cy="24" r="13" fill="#111"/><path fill="#4ab6ff" transform="translate(48 24) rotate(90) scale(0.5) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/><circle cx="80" cy="24" r="13" fill="#111"/><path fill="#fff" transform="translate(80 24) rotate(90) scale(0.5) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>连打</b><span>同一个方向快速连按，左右手交替更轻松。最后一下是白色箭头。</span></div></li>
-    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" d="M48 2 67 13v22L48 46 29 35V13z"/><path fill="none" stroke="#ffd84a" stroke-width="3" d="M48 8 62 16v16L48 40 34 32V16z"/><path fill="#c993ff" transform="translate(48 24) rotate(0) scale(0.6) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>留键</b><em>挑战</em><span>按下后别松，用另一只手打后面的音符。金边走完得到技巧分，提前松手不会断连。</span></div></li>
-    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" stroke="#111" stroke-width="7" stroke-linejoin="round" d="M48 5Q52 20 67 24Q52 28 48 43Q44 28 29 24Q44 20 48 5z"/><path fill="#ffd84a" stroke="none" d="M48 5Q52 20 67 24Q52 28 48 43Q44 28 29 24Q44 20 48 5z"/></svg><div><b>星键</b><em>标准、挑战</em><span>按任意键都行。连着的星星逐颗点，并排的两颗两手各点一下。触屏也可以在画面上短滑。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" d="M48 2 67 13v22L48 46 29 35V13z"/><path fill="none" stroke="#ffd84a" stroke-width="3" d="M48 8 62 16v16L48 40 34 32V16z"/><path fill="#c993ff" transform="translate(48 24) rotate(0) scale(0.6) translate(-12 -12)" d="M12 2 21.5 12H16v9.5H8V12H2.5Z"/></svg><div><b>留键</b><em>挑战、地狱</em><span>按下后别松，用另一只手打后面的音符。金边走完得到技巧分，提前松手不会断连。</span></div></li>
+    <li><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="#111" stroke="#111" stroke-width="7" stroke-linejoin="round" d="M48 5Q52 20 67 24Q52 28 48 43Q44 28 29 24Q44 20 48 5z"/><path fill="#ffd84a" stroke="none" d="M48 5Q52 20 67 24Q52 28 48 43Q44 28 29 24Q44 20 48 5z"/></svg><div><b>星键</b><em>标准、挑战、地狱</em><span>按任意键都行。连着的星星逐颗点，并排的两颗两手各点一下。触屏也可以在画面上短滑。</span></div></li>
     </ul>
     <button id="starOpen">星键试按</button>
     <p class="fine">这张谱里有：<span id="inventory"></span></p>
@@ -138,7 +139,7 @@
   <label class="set" title="看电脑打一遍，不计成绩"><span>自动演示</span><input id="auto" type="checkbox"></label>
   <label class="set" title="能量耗尽也能打完，不计成绩"><span>练习模式</span><input id="practice" type="checkbox"></label>
   <label class="set" title="显示下一个该按的键"><span>按键提示</span><input id="hints" type="checkbox"></label>
-  <label class="set" title="标准和挑战难度里出现，切换后从头开始"><span>星键</span><input type="checkbox" id="starsOn" checked></label>
+  <label class="set" title="入门以外的难度里出现，切换后从头开始"><span>星键</span><input type="checkbox" id="starsOn" checked></label>
   <h3>谱面</h3>
   <div class="patterns">
     <div class="sources" role="group" aria-label="谱面模式">

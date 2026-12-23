@@ -18,7 +18,7 @@ import {setupLibrary,openFirst} from './app/library.js';
 
 views.stage=setupStage($('stage'),$('field'));
 views.results=resultPanel($,timeText);
-views.ranks=rankPanel($,{easy:'入门',normal:'标准',hard:'挑战'},EDITION.sdk);
+views.ranks=rankPanel($,{easy:'入门',normal:'标准',hard:'挑战',hell:'地狱'},EDITION.sdk);
 views.lab=setupStarLab($,(kind,k=0)=>{
   if($('sfx').checked)blip(bank=>{if($('starLab').open)bank.play(kind,k,0,{tone:kind==='link'?[0,2,4,7][k]:kind==='linkEnd'?7:0});});
 });

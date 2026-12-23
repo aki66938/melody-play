@@ -46,7 +46,7 @@ export function makeScorePlan(notes){
 }
 export function createScore(notes,level='normal',practice=false,plan=makeScorePlan(notes)){
   const {chance,total,weight,skills}=plan,judgePool=1e6-COMBO-(skills?SKILL:0);
-  const loss=({easy:4,normal:6,hard:8})[level];
+  const loss=({easy:4,normal:6,hard:8,hell:8})[level];
   const initial=()=>({score:0,hitScore:0,comboScore:0,skillScore:0,gained:0,skill:0,
     combo:0,best:0,judged:0,good:0,counts:[0,0,0,0,0],energy:60,failed:false,
     starGood:0,links:0,chainHits:0,

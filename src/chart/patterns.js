@@ -84,6 +84,31 @@ export function layoutChart(base,bpm,seed){
   }
   return notes;
 }
+// Hell keeps the rhythm of the hardest chart and draws every direction on its own.
+// Each song has one fixed draw, taken from its own timing, so scores can be compared.
+export function hellChart(base,seed=0){
+  let state=(0x9e3779b9^seed)>>>0;
+  for(const n of base)state=Math.imul(state^Math.round(n.t*1000),16777619)>>>0;
+  const draw=size=>{
+    state=(state+0x6d2b79f5)>>>0;
+    let v=Math.imul(state^(state>>>15),state|1);
+    v^=v+Math.imul(v^(v>>>7),v|61);
+    return ((v^(v>>>14))>>>0)%size;
+  };
+  let until=-1,busy=-1;
+  return base.map(({roll,step,other,...n})=>{
+    // A key that is still held down cannot be asked for again.
+    const ways=[0,1,2,3].filter(k=>n.t>until||k!==busy);
+    n.k=ways[draw(ways.length)];
+    if(n.type==='pair'){const right=draw(4);if(right!==n.k)n.other=right;}
+    if(n.carryUntil){until=n.carryUntil;busy=n.k;}
+    return n;
+  });
+}
+export function chartFor({charts,bpm},level,seed=0){
+  const base=level==='hell'?charts.hard:charts[level],layout=seed?layoutChart(base,bpm,seed):base;
+  return level==='hell'?hellChart(layout,seed):layout;
+}
 export function chartActions(notes,buttons=keysFor){
   const out=[];
   let occupied=-1,until=-1;

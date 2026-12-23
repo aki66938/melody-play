@@ -11,7 +11,7 @@ header{gap:12px;margin-bottom:15px}.brand{gap:10px;min-width:190px}.brand svg{wi
 .levels button{padding:7px 16px;color:var(--dim);min-width:93px;background:none;border:0;font-size:14px;border-radius:10px}
 .levels span{font-size:11px;opacity:.84;font-weight:600;font-variant-numeric:tabular-nums}
 .levels [aria-pressed=true]{color:#082234;background:var(--main);box-shadow:0 0 17px #64f5db13}
-.levels [data-level=easy][aria-pressed=true]{background:#acdbff}.levels [data-level=hard][aria-pressed=true]{background:#ffbd95}
+.levels [data-level=easy][aria-pressed=true]{background:#acdbff}.levels [data-level=hard][aria-pressed=true]{background:#ffbd95}.levels [data-level=hell][aria-pressed=true]{background:#ff6b7d}
 .songs{gap:14px;justify-content:flex-end;min-width:190px;font-size:14px}
 .board,#results{border-radius:22px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #556087;background:#12182c;box-shadow:0 13px 40px #04051352}
 #stage{display:block;width:100%;height:clamp(285px,calc(var(--vh) - 366px),596px)}

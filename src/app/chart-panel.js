@@ -1,5 +1,5 @@
 // Choose difficulty, fixed or shuffled layout, and describe the chart.
-import {layoutChart,chartActions} from '../chart/patterns.js';
+import {chartFor,chartActions} from '../chart/patterns.js';
 import {starChart} from '../chart/stars.js';
 import {makeScorePlan} from '../play/score.js';
 import {$,timeText} from './dom.js';
@@ -41,15 +41,15 @@ export function useLevel(name){
   const {analysis,seed}=st;
   if(!analysis)return;
   st.level=name;tuneTo(analysis.charts.hard);
-  const base=analysis.charts[name],layout=seed?layoutChart(base,analysis.bpm,seed):base;
+  const layout=chartFor(analysis,name,seed);
   st.notes=$('starsOn').checked?starChart(layout,name,analysis.bpm):layout;
   st.plan=makeScorePlan(st.notes);st.actions=chartActions(st.notes);
   st.lead=Math.min(1.33,Math.max(.84,126/(analysis.bpm||115)));
-  st.limit=name==='hard'?4:3;
+  st.limit=name==='hard'||name==='hell'?4:3;
   views.results.rules(st.plan,st.notes,st.clip.duration);
   for(const b of document.querySelectorAll('button[data-level]')){
     b.setAttribute('aria-pressed',String(b.dataset.level===name));
-    b.querySelector('span').textContent=analysis.charts[b.dataset.level].length;
+    b.querySelector('span').textContent=(analysis.charts[b.dataset.level]||analysis.charts.hard).length;
   }
   describe();reset();
 }
@@ -59,9 +59,9 @@ export function changeSeed(number){
 }
 function rollChart(){
   // Reveal a fresh first cue immediately, even if the first phrase is a solo.
-  const first=st.analysis.charts[st.level][0];
+  const first=id=>chartFor(st.analysis,st.level,id)[0].k;
   let id=1+Math.floor(Math.random()*99999);
-  for(let i=0;i<24&&(id===st.seed||layoutChart([first],st.analysis.bpm,id)[0].k===st.notes[0].k);i++)id=id%99999+1;
+  for(let i=0;i<24&&(id===st.seed||first(id)===st.notes[0].k);i++)id=id%99999+1;
   changeSeed(id);
 }
 export function setupChartPanel(){

@@ -9,7 +9,7 @@ h1{font-family:var(--black);font-weight:900;letter-spacing:0}h1 small{font-famil
 .brand path,.brand path+path{fill:var(--tone)}
 .levels,.sources{background:none;border:0;padding:0;gap:2px}
 .levels button,.sources button{background:#262626;color:#d2d2d2}
-.levels [aria-pressed=true],.levels [data-level=easy][aria-pressed=true],.levels [data-level=hard][aria-pressed=true]{background:#fff;color:#111;box-shadow:none;font-weight:800}
+.levels [aria-pressed=true],.levels [data-level=easy][aria-pressed=true],.levels [data-level=hard][aria-pressed=true],.levels [data-level=hell][aria-pressed=true]{background:#fff;color:#111;box-shadow:none;font-weight:800}
 .sources [aria-pressed=true],#random[aria-pressed=true]{background:#fff;color:#111;box-shadow:none}
 #seedBox label{background:#262626;border:0;color:#fff}#seed{color:#fff}#reroll{color:var(--main)}#reroll:hover{background:#262626}
 .primary{background:#fff;color:#111;box-shadow:none;font-weight:800}#play span{border-color:#1118}

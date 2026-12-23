@@ -3,7 +3,7 @@ import {HIT_NAMES,HIT_WEIGHTS,HIT_COLORS,RANKS} from '../play/score.js';
 export function resultPanel($,timeText){
   const bests=new Map();
   const format=value=>value.toLocaleString('zh-CN');
-  const levelName={easy:'入门',normal:'标准',hard:'挑战'};
+  const levelName={easy:'入门',normal:'标准',hard:'挑战',hell:'地狱'};
   const widths=['±36 ms','±78 ms','±100 ms','±116 ms','错键 / 漏按'];
   $('pointTable').innerHTML=HIT_NAMES.map((name,i)=>'<div><b style="color:'+HIT_COLORS[i]+'">'+
     name+'</b>'+Math.round(100*HIT_WEIGHTS[i])+'%<small>'+widths[i]+'</small></div>').join('');

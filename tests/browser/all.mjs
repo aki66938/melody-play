@@ -2,7 +2,7 @@
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 let bad=0;
-for(const [name,...args] of [['library'],['rank'],['layout'],['compat','--strict'],['lifecycle'],['sound']]){
+for(const [name,...args] of [['library'],['hell'],['rank'],['layout'],['compat','--strict'],['lifecycle'],['sound']]){
   console.log('\n== '+name);
   if(spawnSync(process.execPath,[path.join(import.meta.dirname,name+'.mjs'),...args],{stdio:'inherit'}).status)bad++;
 }
